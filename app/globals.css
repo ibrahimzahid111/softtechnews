@@ -1,0 +1,445 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored headings clear of the sticky header. */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    /* Reserve scrollbar space so page transitions don't shift horizontally. */
+    scrollbar-gutter: stable;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-[#f8fafc] text-gray-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+
+  /* Visible focus for keyboard users on every interactive element. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  .prose-custom {
+    @apply max-w-none text-[1.0625rem] leading-8;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .prose-custom > * + * {
+    @apply mt-5;
+  }
+
+  .prose-custom h1 {
+    @apply mb-5 mt-10 scroll-mt-24 text-3xl font-extrabold tracking-tight text-gray-900;
+  }
+
+  .prose-custom h2 {
+    @apply mb-4 mt-12 scroll-mt-24 text-2xl font-bold tracking-tight text-gray-900;
+  }
+
+  .prose-custom h3 {
+    @apply mb-3 mt-10 scroll-mt-24 text-xl font-semibold text-gray-800;
+  }
+
+  .prose-custom h4 {
+    @apply mb-2 mt-8 scroll-mt-24 text-lg font-semibold text-gray-800;
+  }
+
+  .prose-custom h5 {
+    @apply mb-2 mt-6 scroll-mt-24 text-base font-semibold text-gray-800;
+  }
+
+  .prose-custom h6 {
+    @apply mb-2 mt-6 scroll-mt-24 text-sm font-semibold text-gray-700 uppercase tracking-wide;
+  }
+
+  .prose-custom p {
+    @apply text-gray-600 leading-relaxed;
+  }
+
+  .prose-custom strong {
+    @apply font-bold text-gray-900;
+  }
+
+  .prose-custom em {
+    @apply italic;
+  }
+
+  .prose-custom u {
+    @apply underline;
+  }
+
+  .prose-custom s {
+    @apply line-through;
+  }
+
+  .prose-custom a {
+    @apply text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-400;
+  }
+
+  .prose-custom img {
+    @apply my-8 h-auto max-w-full rounded-2xl border border-gray-100 shadow-xl;
+  }
+
+  .prose-custom figure {
+    @apply my-8;
+  }
+
+  .prose-custom figure img {
+    @apply my-0;
+  }
+
+  .prose-custom figure figcaption {
+    @apply mt-3 text-center text-sm text-gray-400;
+  }
+
+  .prose-custom blockquote {
+    @apply my-8 rounded-r-xl border-l-4 border-brand-500 bg-brand-50/50 px-5 py-4 italic text-gray-600;
+  }
+
+  .prose-custom blockquote p {
+    @apply text-gray-600;
+  }
+
+  .prose-custom code {
+    @apply rounded-lg bg-gray-100 px-1.5 py-0.5 font-mono text-[0.875em] text-gray-800;
+  }
+
+  .prose-custom pre {
+    @apply my-8 overflow-x-auto rounded-2xl p-6 text-sm text-gray-100 shadow-lg;
+    background-color: #0b1020;
+    overflow-wrap: normal;
+  }
+
+  .prose-custom pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .prose-custom ul {
+    @apply my-5 list-disc space-y-2.5 pl-6 text-gray-600 marker:text-brand-400;
+  }
+
+  .prose-custom ol {
+    @apply my-5 list-decimal space-y-2.5 pl-6 text-gray-600 marker:text-brand-400;
+  }
+
+  .prose-custom li {
+    @apply leading-relaxed;
+  }
+
+  .prose-custom li > ul,
+  .prose-custom li > ol {
+    @apply mt-1 mb-0;
+  }
+
+  .prose-custom hr {
+    @apply my-10 border-gray-200;
+  }
+
+  .prose-custom table {
+    @apply my-8 w-full border-collapse rounded-xl overflow-hidden text-sm shadow-sm;
+  }
+
+  .prose-custom thead {
+    @apply bg-gray-50;
+  }
+
+  .prose-custom th {
+    @apply border-b-2 border-gray-200 bg-gray-100 px-4 py-3 text-left font-semibold text-gray-700;
+  }
+
+  .prose-custom td {
+    @apply border-b border-gray-100 px-4 py-3 text-gray-600;
+  }
+
+  .prose-custom tbody tr:hover {
+    @apply bg-gray-50/50;
+  }
+
+  .prose-custom mark {
+    @apply bg-yellow-100 text-yellow-800 px-0.5 rounded;
+  }
+
+  .prose-custom del {
+    @apply line-through text-gray-400;
+  }
+
+  .prose-custom ins {
+    @apply underline text-gray-600;
+  }
+
+  /* Sanitizer wraps every <table> in this div so wide tables scroll sideways */
+  .prose-table-wrap {
+    @apply my-8 w-full overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose-custom .prose-table-wrap {
+    @apply my-8;
+  }
+
+  .prose-custom .prose-table-wrap table {
+    @apply my-0;
+  }
+
+  /* Tiptap editor WYSIWYG styles */
+  .ProseMirror {
+    max-width: none;
+    font-size: 1.0625rem;
+    line-height: 2;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .ProseMirror > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .ProseMirror h1 {
+    margin-bottom: 1.25rem;
+    margin-top: 2.5rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.875rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #111827;
+  }
+
+  .ProseMirror h2 {
+    margin-bottom: 1rem;
+    margin-top: 3rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #111827;
+  }
+
+  .ProseMirror h3 {
+    margin-bottom: 0.75rem;
+    margin-top: 2.5rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  .ProseMirror h4 {
+    margin-bottom: 0.5rem;
+    margin-top: 2rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  .ProseMirror p {
+    color: #4b5563;
+    line-height: 1.75;
+  }
+
+  .ProseMirror strong {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .ProseMirror ul {
+    margin: 1.25rem 0;
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    color: #4b5563;
+  }
+
+  .ProseMirror ol {
+    margin: 1.25rem 0;
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    color: #4b5563;
+  }
+
+  .ProseMirror li {
+    line-height: 1.75;
+  }
+
+  .ProseMirror blockquote {
+    margin: 2rem 0;
+    border-left: 4px solid #6366f1;
+    background-color: rgba(99, 102, 241, 0.05);
+    padding: 1rem 1.25rem;
+    font-style: italic;
+    color: #4b5563;
+    border-top-right-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+  }
+
+  .ProseMirror pre {
+    margin: 2rem 0;
+    overflow-x: auto;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    font-size: 0.875rem;
+    color: #f9fafb;
+    background-color: #0b1020;
+  }
+
+  .ProseMirror code {
+    border-radius: 0.5rem;
+    background-color: #f3f4f6;
+    padding: 0.125rem 0.375rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875em;
+    color: #1f2937;
+  }
+
+  .ProseMirror pre code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+  }
+
+  .ProseMirror img {
+    margin: 2rem auto;
+    height: auto;
+    max-width: 100%;
+    border-radius: 1rem;
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+
+  .ProseMirror hr {
+    margin: 2.5rem 0;
+    border-color: #e5e7eb;
+  }
+
+  .ProseMirror table {
+    margin: 2rem 0;
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+  }
+
+  .ProseMirror th {
+    border-bottom: 2px solid #e5e7eb;
+    background-color: #f9fafb;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .ProseMirror td {
+    border-bottom: 1px solid #f3f4f6;
+    padding: 0.75rem 1rem;
+    color: #4b5563;
+  }
+
+  .ProseMirror:focus {
+    outline: none;
+  }
+
+  .ProseMirror p.is-editor-empty:first-child::before {
+    color: #9ca3af;
+    float: left;
+    pointer-events: none;
+    height: 0;
+    content: attr(data-placeholder);
+  }
+
+  .surface {
+    @apply rounded-3xl border border-gray-200/70 bg-white shadow-soft;
+  }
+
+  /* Eyebrow label above card headlines — small, uppercase, brand-tinted. */
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-brand-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.03);
+  }
+
+  .shadow-card {
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 6px rgba(16, 24, 40, 0.04), 0 12px 32px rgba(16, 24, 40, 0.10);
+  }
+
+  .shadow-hero {
+    box-shadow: 0 24px 70px rgba(54, 74, 125, 0.12);
+  }
+
+  /* Pauses the marquee on hover so headlines stay readable. */
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* High-level dynamic logo animations */
+  @keyframes logoGlowPulse {
+    0%, 100% {
+      filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.2)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.2));
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.5));
+      transform: translateY(-2px) scale(1.03);
+    }
+  }
+
+  @keyframes logoFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  .animate-logo-glow {
+    animation: logoGlowPulse 4s ease-in-out infinite;
+  }
+
+  .animate-logo-float {
+    animation: logoFloat 3s ease-in-out infinite;
+  }
+}

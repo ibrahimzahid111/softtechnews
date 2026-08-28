@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Post {
+  id             String    @id @default(dbgenerated("gen_random_uuid()"))
+  slug           String    @unique
+  title          String
+  excerpt        String?
+  content        String
+  featured_image String?
+  category       String
+  published      Boolean   @default(false)
+  published_at   DateTime? @db.Timestamptz(6)
+  created_at     DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime  @default(now()) @db.Timestamptz(6)
+
+  seo_meta SeoMeta[]
+  tags PostTag[]
+  images PostImage[]
+
+  @@map("posts")
+  @@index([category])
+  @@index([published, published_at])
+}
+
+model Category {
+  id          String   @id @default(dbgenerated("gen_random_uuid()"))
+  slug        String   @unique
+  name        String
+  description String?
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("categories")
+}
+
+model SeoMeta {
+  id               String   @id @default(dbgenerated("gen_random_uuid()"))
+  post_id          String
+  meta_title       String?
+  meta_description String?
+  og_title         String?
+  og_description   String?
+  og_image         String?
+  canonical_url    String?
+  focus_keyword    String?
+  created_at       DateTime @default(now()) @db.Timestamptz(6)
+  post             Post     @relation(fields: [post_id], references: [id], onDelete: Cascade)
+
+  @@map("seo_meta")
+  @@index([post_id])
+}
+
+model Tag {
+  id         String    @id @default(dbgenerated("gen_random_uuid()"))
+  name       String    @unique
+  slug       String    @unique
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  posts      PostTag[]
+  @@map("tags")
+}
+
+model PostTag {
+  post_id String
+  tag_id  String
+  post Post @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  tag Tag @relation(fields: [tag_id], references: [id], onDelete: Cascade)
+  @@id([post_id, tag_id])
+  @@map("post_tags")
+}
+
+model PostImage {
+  id         String   @id @default(dbgenerated("gen_random_uuid()"))
+  post_id    String
+  url        String
+  alt_text   String?
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  post Post @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  @@map("post_images")
+}
+
+model Media {
+  id         String   @id @default(dbgenerated("gen_random_uuid()"))
+  url        String
+  alt_text   String?
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("media")
+}
+
+model Setting {
+  key   String @id
+  value String
+
+  @@map("settings")
+}

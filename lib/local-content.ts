@@ -16,9 +16,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'My Windows laptop was really slow, laggy and frustrating to use. Here are tricks you can try that actually make a difference.',
     featured_image: '/images/artwork-2.webp',
     category: 'software',
-    published_at: '2026-08-08T07:00:00.000Z',
-    created_at: '2026-08-08T07:00:00.000Z',
-    updated_at: '2026-08-08T07:00:00.000Z',
+    published_at: '2026-08-30T07:00:00.000Z',
+    created_at: '2026-08-30T07:00:00.000Z',
+    updated_at: '2026-08-30T07:00:00.000Z',
     content: `
       <p>My Windows laptop was really slow, laggy and frustrating to use. I know I am not the one. I have had laptops that took a time to start. Programs froze randomly. Files took ages to open. It was seriously annoying. I had work to do.</p>
       <p>The good news is that you do not always need a laptop. There are tricks you can try. They actually make a difference. I tested most of these myself. They really work.</p>
@@ -93,9 +93,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'The best AI tools for content writing can help you write faster, improve quality, and boost SEO. Here are the top 10 picks for 2026.',
     featured_image: '/images/artwork-5.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-07T13:00:00.000Z',
-    created_at: '2026-08-07T13:00:00.000Z',
-    updated_at: '2026-08-07T13:00:00.000Z',
+    published_at: '2026-08-27T07:00:00.000Z',
+    created_at: '2026-08-27T07:00:00.000Z',
+    updated_at: '2026-08-27T07:00:00.000Z',
     content: `
       <p>Content writing is not what it used to be. A few years ago, you had to sit down, stare at a blank screen, and hope the words would come. Now, things are different. The best AI tools for content writing can help you come up with ideas, write drafts, and even improve your tone and grammar. Whether you are a blogger, marketer, student, or business owner, these tools can save you hours of work.</p>
       <p>I have tried dozens of AI writing tools over the past year. Some were amazing. Others were not worth the hype. In this guide, I will walk you through the 10 best AI tools for content writing in 2026, explain what each one does well, and help you decide which one fits your needs.</p>
@@ -186,12 +186,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-notion-beginner-guide-2026',
     slug: 'notion-beginner-guide',
     title: 'Notion Beginner Guide',
-    excerpt: 'A practical Notion beginner guide to help you get started with Notion in 2026.',
+    excerpt: 'Step-by-step Notion beginner guide — learn to create pages, databases, templates, and organize your entire workflow in under 30 minutes.',
     featured_image: '/images/Notion-guide-for-beginners-2026.webp',
     category: 'software',
-    published_at: '2026-08-07T12:00:00.000Z',
-    created_at: '2026-08-07T12:00:00.000Z',
-    updated_at: '2026-08-07T12:00:00.000Z',
+    published_at: '2026-08-24T07:00:00.000Z',
+    created_at: '2026-08-24T07:00:00.000Z',
+    updated_at: '2026-08-24T07:00:00.000Z',
     content: `
       <p>This <strong>Notion beginner guide</strong> will show you how to use Notion step by step in 2026. If you are new to Notion, this tool can help you manage notes, tasks, projects, and content all in one place. Whether you are a student, freelancer, or just someone who wants to stay organized, Notion is a great place to start.</p>
       <p>Notion beginner learning curve is mostly around pages, blocks, and databases, which is why this setup-first tutorials perform best in 2026.</p>
@@ -256,12 +256,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-10-best-free-note-taking-apps-android',
     slug: 'free-note-taking-apps-for-android',
     title: 'Free Note Taking Apps for Android',
-    excerpt: 'Capture ideas, organize notes, and manage tasks with the best free Android apps available.',
+    excerpt: '12 best free Android note-taking apps that let you capture ideas, organize tasks, and sync across devices — without paying a cent.',
     featured_image: '/images/b002927d-d646-4589-9a58-64ce1d160200.webp',
     category: 'apps',
-    published_at: '2026-08-07T11:00:00.000Z',
-    created_at: '2026-08-07T11:00:00.000Z',
-    updated_at: '2026-08-07T11:00:00.000Z',
+    published_at: '2026-08-21T07:00:00.000Z',
+    created_at: '2026-08-21T07:00:00.000Z',
+    updated_at: '2026-08-21T07:00:00.000Z',
     content: `
       <p>The best <strong>free note-taking apps for Android</strong> can help you capture ideas, organize notes, manage tasks, and boost productivity. Whether you are a student, professional, or simply someone who wants to keep thoughts organized, Android has several strong free options. In this guide, we will compare the best free note-taking apps for Android in 2026 for quick notes, structured study, productivity, and digital organization.</p>
 
@@ -316,12 +316,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-how-to-clean-laptop-storage',
     slug: 'how-to-clean-laptop-storage',
     title: 'How to Clean Laptop Storage',
-    excerpt: 'Simple steps to clean laptop storage and get things back to normal.',
+    excerpt: 'Follow these 6 simple steps to clean laptop storage, free up GBs of space, and make your laptop run like new again.',
     featured_image: '/images/Optimizing-laptop-storage-and-files.webp',
     category: 'software',
-    published_at: '2026-08-07T10:00:00.000Z',
-    created_at: '2026-08-07T10:00:00.000Z',
-    updated_at: '2026-08-07T10:00:00.000Z',
+    published_at: '2026-08-18T07:00:00.000Z',
+    created_at: '2026-08-18T07:00:00.000Z',
+    updated_at: '2026-08-18T07:00:00.000Z',
     content: `
       <p>If your laptop has been running slowly lately it is probably in your imagination. Choppers. One day everything runs fine. Then suddenly even opening a folder feels like a big task.</p>
       <p>Most of the time it is not some technical problem. It is just clutter. Too many files, apps and random stuff eating up your laptop storage.</p>
@@ -414,12 +414,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-how-to-backup-google-drive',
     slug: 'how-to-backup-data-to-google-drive',
     title: 'How to Backup Data to Google Drive',
-    excerpt: 'Backing up Google Drive data is one of those things everyone knows they should do.',
+    excerpt: 'Learn how to backup Google Drive data in 3 different ways so you never lose important files, even if your account gets compromised.',
     featured_image: '/images/Online-6.webp',
     category: 'software',
-    published_at: '2026-08-07T09:00:00.000Z',
-    created_at: '2026-08-07T09:00:00.000Z',
-    updated_at: '2026-08-07T09:00:00.000Z',
+    published_at: '2026-08-15T07:00:00.000Z',
+    created_at: '2026-08-15T07:00:00.000Z',
+    updated_at: '2026-08-15T07:00:00.000Z',
     content: `
       <p>Backing up Google Drive data is one of those things everyone knows they should do. Usually they do not get around to doing it. It feels easy to delay doing the Google Drive backup. Until something actually goes wrong with your Google Drive data.</p>
       <p>A phone gets lost. A laptop stops working. Google Drive files disappear. Suddenly you are sitting there thinking, yeah, I should have backed up my Google Drive data.</p>
@@ -482,12 +482,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-best-free-video-editing-software',
     slug: 'best-free-video-editing-software',
     title: 'Best Free Video Editing Software',
-    excerpt: 'There are tons of free video editing tools that are simple and super easy to use.',
+    excerpt: '10 free video editing tools that are beginner-friendly, require no experience, and can produce professional-quality videos in minutes.',
     featured_image: '/images/artwork-11.webp',
     category: 'software',
-    published_at: '2026-08-07T08:00:00.000Z',
-    created_at: '2026-08-07T08:00:00.000Z',
-    updated_at: '2026-08-07T08:00:00.000Z',
+    published_at: '2026-08-12T07:00:00.000Z',
+    created_at: '2026-08-12T07:00:00.000Z',
+    updated_at: '2026-08-12T07:00:00.000Z',
     content: `
       <p>If you have ever opened a video editor for the time you probably remember how you felt. You click a things move something around and then you just sit there. There is a lot to take in.</p>
       <p>There are buttons everywhere. You have timelines, layers, effects and reminders that you can upgrade to premium.</p>
@@ -545,12 +545,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-ai-image-generator-beginners',
     slug: 'ai-image-generator-for-beginners',
     title: 'AI Image Generator for Beginners',
-    excerpt: 'A beginner guide to AI image generators and how to create stunning visuals.',
+    excerpt: 'Learn how AI image generators work, compare the best free options, and create your first stunning visual in under 5 minutes — no design skills needed.',
     featured_image: '/images/artwork-10.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-07T07:00:00.000Z',
-    created_at: '2026-08-07T07:00:00.000Z',
-    updated_at: '2026-08-07T07:00:00.000Z',
+    published_at: '2026-08-09T07:00:00.000Z',
+    created_at: '2026-08-09T07:00:00.000Z',
+    updated_at: '2026-08-09T07:00:00.000Z',
     content: `
       <p>A while back I was curious about AI image generators. I searched around and wanted to see what all the fuss was about and get a real image out of it. You would probably think they were engaging or confusing or useless. Now here something I did not expect. How simple it can be to use in the right way.</p>
       <p>No design skills are required. No complicated setup is needed. Just words and bits of creativity are enough.</p>
@@ -640,12 +640,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-notion-vs-evernote',
     slug: 'notion-vs-evernote-comparison',
     title: 'Notion vs Evernote Comparison: Which Is Better in 2026?',
-    excerpt: 'Notion vs Evernote comparison to help you choose the right productivity app.',
+    excerpt: 'Notion vs Evernote — which productivity app actually fits your workflow? Compare features, pricing, and real use cases to pick the right one.',
     featured_image: '/images/Best-AI-apps-1.webp',
     category: 'software',
-    published_at: '2026-08-07T06:00:00.000Z',
-    created_at: '2026-08-07T06:00:00.000Z',
-    updated_at: '2026-08-07T06:00:00.000Z',
+    published_at: '2026-08-06T07:00:00.000Z',
+    created_at: '2026-08-06T07:00:00.000Z',
+    updated_at: '2026-08-06T07:00:00.000Z',
     content: `
       <p>If you have ever tried to get your notes or your life a bit more organized you have probably come across Notion and Evernote. Notion and Evernote are everywhere. People easy love both Notion and Evernote.</p>
       <p>When it comes to actually choosing one it is not that simple. Used both Notion and Evernote at times I switch between them more than I probably should. Honestly the last time I checked it had been a few weeks later I was confused about Notion.</p>
@@ -728,12 +728,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-best-ai-apps-iphone',
     slug: 'best-ai-apps-for-iphone',
     title: 'Best AI Apps for iPhone',
-    excerpt: 'The best AI apps for iPhone that you should try in 2026.',
+    excerpt: 'The 7 best AI apps for iPhone in 2026 that can write emails, edit photos, organize your schedule, and boost productivity — all from your phone.',
     featured_image: '/images/artwork-9.webp',
     category: 'apps',
-    published_at: '2026-08-07T05:00:00.000Z',
-    created_at: '2026-08-07T05:00:00.000Z',
-    updated_at: '2026-08-07T05:00:00.000Z',
+    published_at: '2026-08-03T07:00:00.000Z',
+    created_at: '2026-08-03T07:00:00.000Z',
+    updated_at: '2026-08-03T07:00:00.000Z',
     content: `
       <p>I have an iPhone and I use AI in ways every day. I use Siri and the photo sorting feature. I also use autocorrect when I am typing. These features are all built into your iPhone.</p>
       <p>Now there are many AI apps that can do a lot more than that. There are apps that can write for you fix your photos summarize your notes and even help you think when you are stuck.</p>
@@ -792,12 +792,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-best-chrome-extensions-productivity',
     slug: 'best-chrome-extensions-for-productivity',
     title: 'Best Chrome Extensions for Productivity',
-    excerpt: 'Supercharge your workflow with these essential Chrome extensions.',
+    excerpt: '10 Chrome extensions that save hours every week — block distractions, auto-fill forms, manage tabs, and supercharge your browser productivity.',
     featured_image: '/images/artwork-8.webp',
     category: 'software',
-    published_at: '2026-08-07T04:00:00.000Z',
-    created_at: '2026-08-07T04:00:00.000Z',
-    updated_at: '2026-08-07T04:00:00.000Z',
+    published_at: '2026-07-31T07:00:00.000Z',
+    created_at: '2026-07-31T07:00:00.000Z',
+    updated_at: '2026-07-31T07:00:00.000Z',
     content: `
       <p>Let us be honest. You open Chrome to get some work done. Somehow you end up watching random videos or scrolling for way longer than you had planned. This happens to me more than I would like to admit.</p>
       <p>That is where Chrome extensions come in. They are not magic or anything. They can help you stay on track. Save you some time. Maybe they will even stop you from opening that distracting site.</p>
@@ -867,12 +867,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-best-ai-tools-small-business',
     slug: 'ai-tools-for-small-business',
     title: 'AI Tools for Small Business',
-    excerpt: 'How small business owners can leverage simple AI tools to automate marketing and admin tasks.',
+    excerpt: 'Small business owners can automate marketing, customer support, and admin tasks with these 8 simple AI tools — no tech skills required.',
     featured_image: '/images/artwork-6.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-07T02:00:00.000Z',
-    created_at: '2026-08-07T02:00:00.000Z',
-    updated_at: '2026-08-07T02:00:00.000Z',
+    published_at: '2026-07-28T07:00:00.000Z',
+    created_at: '2026-07-28T07:00:00.000Z',
+    updated_at: '2026-07-28T07:00:00.000Z',
     content: `
       <p>Running a small business is a lot of work. Every day involves wear you to customers, the next you are trying to write posts, handle invoices, plan tasks, and respond to emails. The to-do list just keeps going on and on it never really seems to end.</p>
       <p>The pressure to keep up is real, which is why AI tools have become so popular lately. They are not a magical fix for everything, but they can certainly a significant amount of pressure off your shoulders.</p>
@@ -949,12 +949,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-chatgpt-vs-other-ai-tools',
     slug: 'chatgpt-vs-other-ai-tools',
     title: 'ChatGPT vs Other AI Tools: Full Comparison (2026 Guide)',
-    excerpt: 'ChatGPT vs other AI tools comparison to help you pick the right one.',
+    excerpt: 'ChatGPT vs Claude vs Gemini — compare strengths, weaknesses, pricing, and real-world performance to find the AI chatbot that fits your needs.',
     featured_image: '/images/ChatGPT-vs-AI-tools-showdown.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-07T01:00:00.000Z',
-    created_at: '2026-08-07T01:00:00.000Z',
-    updated_at: '2026-08-07T01:00:00.000Z',
+    published_at: '2026-07-25T07:00:00.000Z',
+    created_at: '2026-07-25T07:00:00.000Z',
+    updated_at: '2026-07-25T07:00:00.000Z',
     content: `
       <p>If you have been paying attention to artificial intelligence you have probably heard of ChatGPT. Then there is the rest. Jasper AI, Writesonic, Copy.ai. Suddenly it gets confusing. Which AI tools promises to make writing brainstorming or content creation easier. Which one do you actually pick? Is ChatGPT really the best. Let us talk about it like people.</p>
 
@@ -1014,12 +1014,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-apps-to-organize-study-schedule',
     slug: 'apps-to-organize-study-schedule',
     title: 'Apps to Organize Study Schedule',
-    excerpt: 'The best apps to organize your study schedule and stay on track.',
+    excerpt: '8 best apps to organize your study schedule, set reminders, track progress, and stay on top of deadlines — perfect for students and self-learners.',
     featured_image: '/images/Online-5.webp',
     category: 'apps',
-    published_at: '2026-08-06T17:00:00.000Z',
-    created_at: '2026-08-06T17:00:00.000Z',
-    updated_at: '2026-08-06T17:00:00.000Z',
+    published_at: '2026-07-22T07:00:00.000Z',
+    created_at: '2026-07-22T07:00:00.000Z',
+    updated_at: '2026-07-22T07:00:00.000Z',
     content: `
       <p>Going to be honest with you. Staying organized with your study schedule is harder than it sounds.</p>
       <p>Some days you are fully in the mood to study. You sit down, open your books and maybe even feel a bit proud of yourself. Days you just do not want to do anything. You pick up your phone for a minute. Suddenly an hour is gone. This happens often than we would like to admit.</p>
@@ -1073,12 +1073,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-google-docs-vs-word',
     slug: 'google-docs-vs-microsoft-word',
     title: 'Google Docs vs Microsoft Word: Which One Should You Actually Use?',
-    excerpt: 'Google Docs vs Microsoft Word comparison to help you decide.',
+    excerpt: 'Google Docs vs Microsoft Word — compare features, collaboration tools, pricing, and ease of use to decide which document editor is right for you.',
     featured_image: '/images/Online-2.webp',
     category: 'software',
-    published_at: '2026-08-06T16:00:00.000Z',
-    created_at: '2026-08-06T16:00:00.000Z',
-    updated_at: '2026-08-06T16:00:00.000Z',
+    published_at: '2026-07-19T07:00:00.000Z',
+    created_at: '2026-07-19T07:00:00.000Z',
+    updated_at: '2026-07-19T07:00:00.000Z',
     content: `
       <p>This question sounds simple at first. Once you think about it, it is not that simple. Google Docs and Microsoft Word are two things that people usually have a favorite about.</p>
       <p>Some people are all about Google Docs. Will not switch to Microsoft Word.</p>
@@ -1159,12 +1159,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-best-free-learning-apps',
     slug: 'best-apps-for-students-self-learning',
     title: 'Top 10 Best Apps for Students & Self-Learning (2026 Guide)',
-    excerpt: 'Best free learning apps for students and self-learning.',
+    excerpt: '10 best free learning apps for students and self-learners that cover coding, languages, science, and productivity — all completely free.',
     featured_image: '/images/Online-1.webp',
     category: 'apps',
-    published_at: '2026-08-06T15:00:00.000Z',
-    created_at: '2026-08-06T15:00:00.000Z',
-    updated_at: '2026-08-06T15:00:00.000Z',
+    published_at: '2026-07-16T07:00:00.000Z',
+    created_at: '2026-07-16T07:00:00.000Z',
+    updated_at: '2026-07-16T07:00:00.000Z',
     content: `
       <p>Finding the <strong>best apps for students</strong> can make studying faster, easier, and more effective. Whether you need help with note-taking, focus, productivity, or self-learning, the right tools can improve how you study every day. In this guide, we'll cover the top 10 best apps for students in 2026 to help you learn smarter and stay productive.</p>
       <p>Learning is not what it used to be. It is not about sitting in a classroom and reading textbooks. Now you can learn using your phone. All you need is a little time and some curiosity.</p>
@@ -1224,12 +1224,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-windows-11-speed-settings',
     slug: '10-hidden-windows-11-settings-that-make-laptop-faster',
     title: '10 Hidden Windows 11 Settings That Make Laptop Faster',
-    excerpt: 'Simple settings to speed up your laptop and improve performance in 2026.',
+    excerpt: 'Apply these 10 Windows 11 settings to instantly speed up your laptop, reduce lag, and improve boot time — takes less than 10 minutes.',
     featured_image: '/images/10-Hidden-Windows-11-Settings-That-Make-Laptop-Faster.webp',
     category: 'software',
-    published_at: '2026-08-06T14:00:00.000Z',
-    created_at: '2026-08-06T14:00:00.000Z',
-    updated_at: '2026-08-06T14:00:00.000Z',
+    published_at: '2026-07-13T07:00:00.000Z',
+    created_at: '2026-07-13T07:00:00.000Z',
+    updated_at: '2026-07-13T07:00:00.000Z',
     content: `
       <p>If your laptop has been getting slow lately, I totally understand. It is really annoying. One day everything is fine, and the next day even opening a browser feels like a struggle. The apps take their time to open. The fan kicks in. You start wondering if the laptop is just done.</p>
       <p>I have been there too. More than once, honestly. Every time I thought, &ldquo;Okay, this is it, I need a new laptop.&rdquo; Most of the time that was not actually true.</p>
@@ -1299,9 +1299,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'The best AI tools for social media can help you create captions, visuals, reels, and high-performing content in minutes.',
     featured_image: '/images/1000014683.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-06T13:00:00.000Z',
-    created_at: '2026-08-06T13:00:00.000Z',
-    updated_at: '2026-08-06T13:00:00.000Z',
+    published_at: '2026-07-10T07:00:00.000Z',
+    created_at: '2026-07-10T07:00:00.000Z',
+    updated_at: '2026-07-10T07:00:00.000Z',
     content: `
       <p>The best AI tools for social media can help you create captions, visuals, reels, and high-performing content in minutes. Whether you manage Instagram, TikTok, X, LinkedIn, or Facebook, AI tools now make social media posting faster, easier, and more scalable. In this guide, we&rsquo;ll cover the best AI tools for social media posts in 2026 to help creators, marketers, and businesses grow faster.</p>
       <p>AI tools reduce content production time, improve publishing consistency, and help small teams scale multi-platform posting faster.</p>
@@ -1361,9 +1361,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'A practical beginner guide to creating polished social posts, thumbnails, posters, and presentations with Canva without a budget.',
     featured_image: '/images/canva-professional-design.webp',
     category: 'software',
-    published_at: '2026-08-06T10:00:00.000Z',
-    created_at: '2026-08-06T10:00:00.000Z',
-    updated_at: '2026-08-06T10:00:00.000Z',
+    published_at: '2026-07-07T07:00:00.000Z',
+    created_at: '2026-07-07T07:00:00.000Z',
+    updated_at: '2026-07-07T07:00:00.000Z',
     content: `
       <p>If you have ever looked at a post, Instagram design, or YouTube thumbnail and thought, “How do people even make this?” you are not alone.</p>
       <p>The good news is that you do not need to be a designer or buy expensive tools. With Canva, you can make professional-looking designs for free. I mean clean, modern designs that people might assume took hours to make.</p>
@@ -1413,9 +1413,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'If you have never used an AI chatbot before, figuring out the best AI for beginners can feel oddly overwhelming. Here is a plain, no-jargon look at all three.',
     featured_image: '/images/chatgbt-vs-gemeni.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-06T08:00:00.000Z',
-    created_at: '2026-08-06T08:00:00.000Z',
-    updated_at: '2026-08-06T08:00:00.000Z',
+    published_at: '2026-07-04T07:00:00.000Z',
+    created_at: '2026-07-04T07:00:00.000Z',
+    updated_at: '2026-07-04T07:00:00.000Z',
     content: `
       <p>If you have never used an AI chatbot before, figuring out the best AI for beginners can feel oddly overwhelming. There are three big names everyone talks about: ChatGPT, Claude, and Gemini, and every article online seems to assume you already know what "tokens" or "context windows" mean. You do not need any of that to get started. Here is a plain, no-jargon look at all three, written specifically for someone opening one of these tools for the first time.</p>
 
@@ -1495,9 +1495,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'A detailed comparison of the top AI chatbots to help you choose the right one for your work.',
     featured_image: '/images/chatgbt-vs-gemeni-vs-claude.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-06T09:00:00.000Z',
-    created_at: '2026-08-06T09:00:00.000Z',
-    updated_at: '2026-08-06T09:00:00.000Z',
+    published_at: '2026-07-01T07:00:00.000Z',
+    created_at: '2026-07-01T07:00:00.000Z',
+    updated_at: '2026-07-01T07:00:00.000Z',
     content: `
       <p>Choosing between Claude, ChatGPT, and Gemini can be difficult when you are just getting started with AI tools. Each chatbot has its own strengths, and the best one for you depends on what you need. In this comparison, we break down the key differences to help you decide which AI tool is best in 2026.</p>
 
@@ -1549,12 +1549,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-canva-vs-photoshop-for-beginners',
     slug: 'canva-vs-photoshop-for-beginners',
     title: 'Canva vs Photoshop for Beginners - Which Is Better in 2026?',
-    excerpt: 'Canva vs Photoshop for beginners is a common debate in 2026.',
+    excerpt: 'Canva vs Photoshop for beginners — compare ease of use, features, pricing, and real results to pick the right design tool for your projects.',
     featured_image: '/images/artwork-4.webp',
     category: 'software',
-    published_at: '2026-08-08T12:00:00.000Z',
-    created_at: '2026-08-08T12:00:00.000Z',
-    updated_at: '2026-08-08T12:00:00.000Z',
+    published_at: '2026-06-28T07:00:00.000Z',
+    created_at: '2026-06-28T07:00:00.000Z',
+    updated_at: '2026-06-28T07:00:00.000Z',
     content: `
       <p>Canva vs Photoshop for beginners is one of the most common debates in the design world today. Both are powerful design tools, but they serve very different purposes and skill levels. If you are just starting out with design, choosing the right tool can save you time, money, and a lot of frustration.</p>
       <p>In this detailed guide, I will compare Canva and Photoshop side by side. I will explain what each tool does best, who it is for, and which one you should choose based on your needs in 2026.</p>
@@ -1621,12 +1621,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-how-to-use-canva-for-beginners',
     slug: 'how-to-use-canva-for-beginners',
     title: 'How to Use Canva for Beginners',
-    excerpt: 'Learning how to use Canva for beginners is easier than you think.',
+    excerpt: 'This Canva beginner guide walks you through creating professional social posts, thumbnails, and presentations step by step — no design experience needed.',
     featured_image: '/images/artwork-1.webp',
     category: 'software',
-    published_at: '2026-08-08T13:00:00.000Z',
-    created_at: '2026-08-08T13:00:00.000Z',
-    updated_at: '2026-08-08T13:00:00.000Z',
+    published_at: '2026-06-25T07:00:00.000Z',
+    created_at: '2026-06-25T07:00:00.000Z',
+    updated_at: '2026-06-25T07:00:00.000Z',
     content: `
       <p>Learning how to use Canva for beginners is one of the best investments of your time in 2026. Canva is a free, browser-based design tool that lets anyone create professional graphics without any design experience. Whether you want to make social media posts, presentations, resumes, or marketing materials, Canva makes it simple.</p>
       <p>In this step-by-step guide, I will walk you through everything you need to know to start using Canva effectively. By the end, you will be creating stunning designs with confidence.</p>
@@ -1680,12 +1680,12 @@ export const LOCAL_POSTS: Post[] = [
     id: 'local-best-free-ai-tools-students',
     slug: 'best-free-ai-tools-for-students',
     title: 'Best Free AI Tools for Students',
-    excerpt: 'The best free AI tools for students can help you study smarter, not harder.',
+    excerpt: 'The 10 best free AI tools for students — write essays faster, study smarter, solve math problems, and ace exams without spending money.',
     featured_image: '/images/Untitled-design-2.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-05T13:00:00.000Z',
-    created_at: '2026-08-05T13:00:00.000Z',
-    updated_at: '2026-08-05T13:00:00.000Z',
+    published_at: '2026-06-22T07:00:00.000Z',
+    created_at: '2026-06-22T07:00:00.000Z',
+    updated_at: '2026-06-22T07:00:00.000Z',
     content: `
       <p>The best free AI tools for students can help you study smarter, not harder. Whether you are in high school, college, or university, AI-powered tools can assist with research, writing, note-taking, and learning complex topics more efficiently.</p>
       <p>In this guide, I have compiled a list of the 10 best free AI tools for students in 2026. These tools are either completely free or offer generous free plans that cover most student needs.</p>

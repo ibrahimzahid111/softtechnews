@@ -54,8 +54,12 @@ export default async function HomePage() {
           <p className="text-gray-400">No posts published yet.</p>
         </div>
       ) : (
-        <div className="mx-auto max-w-[1360px] px-5 pt-4 sm:px-8 lg:px-12">
-              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-8 lg:px-12">
+              <div className="mt-10">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">Latest</p>
+                <h2 className="mt-2 text-3xl font-black text-slate-950">Recent Articles</h2>
+              </div>
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post, index) => (
                   <PostCard key={post.id} post={post} priority={index === 0} />
                 ))}
@@ -102,10 +106,8 @@ export default async function HomePage() {
                 <p className="mt-3 leading-7 text-slate-600">
                   If you are new here, start with these popular tech and AI tutorials. These guides
                   are suitable for beginners and will help you quickly learn useful tools and tips.
-                  We also share news and insights from trusted sources like{' '}
-                  <a href="https://ai.google/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:text-brand-700">Google AI</a>{' '}
-                  and{' '}
-                  <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:text-brand-700">Microsoft Learn</a>.
+                  We research, test, and reference official documentation to bring you accurate,
+                  up-to-date tutorials that you can trust.
                 </p>
               </div>
             </div>

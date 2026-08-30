@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Hero from '@/components/Hero'
 import PostCard from '@/components/PostCard'
@@ -81,34 +82,36 @@ export default async function HomePage() {
         </div>
       )}
 
-      <section className="mt-20 bg-white">
-        <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 lg:px-12">
-          <div className="max-w-4xl space-y-12">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">Who we are</p>
-              <h2 className="mt-3 text-3xl font-black text-slate-950">About Softtechnews</h2>
-              <p className="mt-5 leading-7 text-slate-600">
-                Softtechnews is a tech and AI tutorials site for beginners, students, and small
-                business owners. We publish simple, step-by-step guides on AI tools, software
-                tutorials, Windows optimization, and productivity tips. Our goal is to help you
-                learn faster, work smarter, and avoid getting lost in complicated tech jargon.
-              </p>
-            </div>
+      <Suspense fallback={null}>
+        <section className="mt-20 bg-white">
+          <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 lg:px-12">
+            <div className="max-w-4xl space-y-12">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">Who we are</p>
+                <h2 className="mt-3 text-3xl font-black text-slate-950">About Softtechnews</h2>
+                <p className="mt-5 leading-7 text-slate-600">
+                  Softtechnews is a tech and AI tutorials site for beginners, students, and small
+                  business owners. We publish simple, step-by-step guides on AI tools, software
+                  tutorials, Windows optimization, and productivity tips. Our goal is to help you
+                  learn faster, work smarter, and avoid getting lost in complicated tech jargon.
+                </p>
+              </div>
 
-            <div>
-              <h2 className="text-2xl font-black text-slate-950">Start with these guides</h2>
-              <p className="mt-3 leading-7 text-slate-600">
-                If you are new here, start with these popular tech and AI tutorials. These guides
-                are suitable for beginners and will help you quickly learn useful tools and tips.
-                We also share news and insights from trusted sources like{' '}
-                <a href="https://ai.google/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:text-brand-700">Google AI</a>{' '}
-                and{' '}
-                <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:text-brand-700">Microsoft Learn</a>.
-              </p>
+              <div>
+                <h2 className="text-2xl font-black text-slate-950">Start with these guides</h2>
+                <p className="mt-3 leading-7 text-slate-600">
+                  If you are new here, start with these popular tech and AI tutorials. These guides
+                  are suitable for beginners and will help you quickly learn useful tools and tips.
+                  We also share news and insights from trusted sources like{' '}
+                  <a href="https://ai.google/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:text-brand-700">Google AI</a>{' '}
+                  and{' '}
+                  <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:text-brand-700">Microsoft Learn</a>.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Suspense>
     </>
   )
 }

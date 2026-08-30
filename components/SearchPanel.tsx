@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useDeferredValue } from 'react'
 import Link from 'next/link'
 import { LOCAL_POSTS } from '@/lib/local-content'
 
@@ -18,13 +18,19 @@ export default function SearchPanel() {
     return () => document.removeEventListener('mousedown', close)
   }, [open])
 
-  const cleanedQuery = query.trim().toLowerCase()
-  const matches = cleanedQuery
-    ? LOCAL_POSTS.filter((post) =>
-        post.title.toLowerCase().includes(cleanedQuery) ||
-        post.excerpt.toLowerCase().includes(cleanedQuery)
-      ).slice(0, 8)
-    : []
+  const deferredQuery = useDeferredValue(query)
+  const cleanedQuery = deferredQuery.trim().toLowerCase()
+  const matches = useMemo(
+    () =>
+      cleanedQuery
+        ? LOCAL_POSTS.filter(
+            (post) =>
+              post.title.toLowerCase().includes(cleanedQuery) ||
+              post.excerpt.toLowerCase().includes(cleanedQuery)
+          ).slice(0, 8)
+        : [],
+    [cleanedQuery]
+  )
 
   return (
     <div ref={panelRef} className="relative shrink-0">

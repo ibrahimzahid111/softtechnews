@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import type { Category, Post, SeoMeta } from '@/types/database'
 import { isDatabaseEnabled, prisma } from './prisma'
 import { stripHtml } from './sanitize'
@@ -64,7 +65,7 @@ function withCache<T>(key: string, fn: () => Promise<T>): Promise<T> {
   })
 }
 
-export function getPostBySlug(slug: string): Promise<Post | null> {
+export const getPostBySlug = cache((slug: string): Promise<Post | null> => {
   if (!isDatabaseEnabled) {
     const post = getLocalPost(slug)
     return Promise.resolve(post ? normalizePost(post) : null)
@@ -78,9 +79,9 @@ export function getPostBySlug(slug: string): Promise<Post | null> {
       return null
     }
   })
-}
+})
 
-export function getSeoMeta(postId: string): Promise<SeoMeta | null> {
+export const getSeoMeta = cache((postId: string): Promise<SeoMeta | null> => {
   if (!isDatabaseEnabled) return Promise.resolve(null)
   return withCache(`seo:${postId}`, async () => {
     try {
@@ -97,7 +98,7 @@ export function getSeoMeta(postId: string): Promise<SeoMeta | null> {
       return null
     }
   })
-}
+})
 
 export function getPaginatedPosts(page: number, categorySlug?: string) {
   if (!isDatabaseEnabled) {
@@ -133,7 +134,7 @@ export function getPaginatedPosts(page: number, categorySlug?: string) {
   })
 }
 
-export function getLatestPosts(limit = POSTS_PER_PAGE): Promise<PostListItem[]> {
+export const getLatestPosts = cache((limit = POSTS_PER_PAGE): Promise<PostListItem[]> => {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS.slice(0, limit).map(normalizePost))
   return withCache(`latest:${limit}`, async () => {
     try {
@@ -147,7 +148,7 @@ export function getLatestPosts(limit = POSTS_PER_PAGE): Promise<PostListItem[]> 
       return []
     }
   })
-}
+})
 
 export function getFeaturedPost(): Promise<Post | null> {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS[0] ? normalizePost(LOCAL_POSTS[0]) : null)
@@ -162,7 +163,7 @@ export function getFeaturedPost(): Promise<Post | null> {
   })
 }
 
-export function getCategories(): Promise<Category[]> {
+export const getCategories = cache((): Promise<Category[]> => {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_CATEGORIES.filter((c) => !['cybersecurity', 'programming'].includes(c.slug)))
   return withCache('categories', async () => {
     try {
@@ -173,7 +174,7 @@ export function getCategories(): Promise<Category[]> {
       return []
     }
   })
-}
+})
 
 export function getCategoryBySlug(slug: string): Promise<Category | null> {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_CATEGORIES.find((c) => c.slug === slug) ?? null)
@@ -188,7 +189,7 @@ export function getCategoryBySlug(slug: string): Promise<Category | null> {
   })
 }
 
-export function getRelatedPosts(category: string, excludeSlug: string, limit = 3): Promise<PostListItem[]> {
+export const getRelatedPosts = cache((category: string, excludeSlug: string, limit = 3): Promise<PostListItem[]> => {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS.map(normalizePost).filter((p) => p.category === category && p.slug !== excludeSlug).slice(0, limit))
   return withCache(`related:${category}:${excludeSlug}:${limit}`, async () => {
     const where = category === 'comparisons'
@@ -202,7 +203,7 @@ export function getRelatedPosts(category: string, excludeSlug: string, limit = 3
       return []
     }
   })
-}
+})
 
 export function searchPosts(term: string, page = 1) {
   if (!isDatabaseEnabled) {

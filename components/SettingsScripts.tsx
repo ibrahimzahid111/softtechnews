@@ -2,7 +2,7 @@
 
 import Script from 'next/script'
 
-const GOOGLE_ANALYTICS_ID = ''   // ← paste your G-XXXXXXXXXX here
+const GOOGLE_ANALYTICS_ID = 'G-MQPNHB4HBN'
 const ADSENSE_PUBLISHER_ID = '' // ← paste your ca-pub-XXXXXXXXXXXXXXXX here
 
 export default function SettingsScripts() {

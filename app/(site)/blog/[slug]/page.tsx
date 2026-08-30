@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import PostCard from '@/components/PostCard'
@@ -200,18 +201,30 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <ShareButtons url={url} title={post.title} />
 
-        {related.length > 0 && (
-          <section className="border-t border-gray-200 py-12">
-            <h2 className="mb-8 text-xl font-bold tracking-tight text-gray-900">
-              Related articles
-            </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item) => (
-                <PostCard key={item.id} post={item} />
-              ))}
+        <Suspense fallback={<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="animate-pulse rounded-2xl border border-slate-100 bg-slate-50 p-5">
+              <div className="aspect-[16/10] rounded-xl bg-slate-200" />
+              <div className="mt-4 space-y-2">
+                <div className="h-4 w-24 rounded bg-slate-200" />
+                <div className="h-5 w-4/5 rounded bg-slate-200" />
+              </div>
             </div>
-          </section>
-        )}
+          ))}
+        </div>}>
+          {related.length > 0 && (
+            <section className="border-t border-gray-200 py-12">
+              <h2 className="mb-8 text-xl font-bold tracking-tight text-gray-900">
+                Related articles
+              </h2>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((item) => (
+                  <PostCard key={item.id} post={item} />
+                ))}
+              </div>
+            </section>
+          )}
+        </Suspense>
 
         <div className="pb-16">
           <Link

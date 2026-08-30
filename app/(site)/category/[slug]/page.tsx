@@ -15,11 +15,6 @@ import {
 } from '@/lib/posts'
 
 export const revalidate = 3600
-export const dynamicParams = true
-
-export async function generateStaticParams() {
-  return []
-}
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>

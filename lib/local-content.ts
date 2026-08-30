@@ -16,9 +16,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'My Windows laptop was really slow, laggy and frustrating to use. Here are tricks you can try that actually make a difference.',
     featured_image: '/images/artwork-2.webp',
     category: 'software',
-    published_at: '2026-08-06T07:00:00.000Z',
-    created_at: '2026-08-06T07:00:00.000Z',
-    updated_at: '2026-08-06T07:00:00.000Z',
+    published_at: '2026-08-08T07:00:00.000Z',
+    created_at: '2026-08-08T07:00:00.000Z',
+    updated_at: '2026-08-08T07:00:00.000Z',
     content: `
       <p>My Windows laptop was really slow, laggy and frustrating to use. I know I am not the one. I have had laptops that took a time to start. Programs froze randomly. Files took ages to open. It was seriously annoying. I had work to do.</p>
       <p>The good news is that you do not always need a laptop. There are tricks you can try. They actually make a difference. I tested most of these myself. They really work.</p>
@@ -1683,9 +1683,9 @@ export const LOCAL_POSTS: Post[] = [
     excerpt: 'The best free AI tools for students can help you study smarter, not harder.',
     featured_image: '/images/Untitled-design-2.webp',
     category: 'artificial-intelligence',
-    published_at: '2026-08-08T14:00:00.000Z',
-    created_at: '2026-08-08T14:00:00.000Z',
-    updated_at: '2026-08-08T14:00:00.000Z',
+    published_at: '2026-08-05T13:00:00.000Z',
+    created_at: '2026-08-05T13:00:00.000Z',
+    updated_at: '2026-08-05T13:00:00.000Z',
     content: `
       <p>The best free AI tools for students can help you study smarter, not harder. Whether you are in high school, college, or university, AI-powered tools can assist with research, writing, note-taking, and learning complex topics more efficiently.</p>
       <p>In this guide, I have compiled a list of the 10 best free AI tools for students in 2026. These tools are either completely free or offer generous free plans that cover most student needs.</p>
@@ -1764,7 +1764,6 @@ export const LOCAL_POSTS: Post[] = [
 
       <h2>Final Thoughts</h2>
       <p>The best free AI tools for students can transform how you study and complete assignments. They save time, improve quality, and help you learn more effectively. Start with one or two tools that match your biggest needs, and expand from there.</p>
-      <p>Remember, AI is a tool to help you learn, not a shortcut to avoid learning. Use these tools wisely, and you will see a real improvement in your academic performance.</p>
     `,
   },
 ]

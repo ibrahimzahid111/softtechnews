@@ -197,9 +197,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         )}
 
-        <div className="prose-custom" dangerouslySetInnerHTML={{ __html: safeContent }} />
-
-        <ShareButtons url={url} title={post.title} />
+        <div className="prose-custom pb-10" dangerouslySetInnerHTML={{ __html: safeContent }} />
 
         <Suspense fallback={<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
@@ -213,20 +211,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           ))}
         </div>}>
           {related.length > 0 && (
-            <section className="border-t border-gray-200 py-12">
+            <section className="py-12">
               <h2 className="mb-8 text-xl font-bold tracking-tight text-gray-900">
                 Related articles
               </h2>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((item) => (
-                  <PostCard key={item.id} post={item} />
+                  <PostCard key={item.id} post={item} showCategory={false} showDate={false} />
                 ))}
               </div>
             </section>
           )}
         </Suspense>
 
-        <div className="pb-16">
+        <div className="pb-4">
           <Link
             href="/blog"
             className="inline-flex items-center gap-2 text-sm font-medium text-brand-600 transition-colors hover:text-brand-700"

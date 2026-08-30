@@ -6,9 +6,11 @@ interface PostCardProps {
   post: PostListItem
   /** Set on the first card above the fold so LCP is not lazy-loaded. */
   priority?: boolean
+  showCategory?: boolean
+  showDate?: boolean
 }
 
-export default function PostCard({ post, priority = false }: PostCardProps) {
+export default function PostCard({ post, priority = false, showCategory = true, showDate = true }: PostCardProps) {
   const date = formatDate(post.published_at)
 
   return (
@@ -32,8 +34,7 @@ export default function PostCard({ post, priority = false }: PostCardProps) {
       )}
 
       <div className="flex flex-1 flex-col p-5">
-        {/* Sits above the card-wide link overlay so it stays independently clickable. */}
-        {post.category !== 'uncategorized' && (
+        {showCategory && post.category !== 'uncategorized' && (
           <Link href={`/category/${post.category}`} className="eyebrow relative z-20 self-start transition-colors hover:text-brand-800">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
             {humanizeSlug(post.category)}
@@ -52,7 +53,7 @@ export default function PostCard({ post, priority = false }: PostCardProps) {
           {post.excerpt}
         </p>
 
-        {date && (
+        {showDate && date && (
           <div className="mt-5 flex items-center gap-2 border-t border-gray-100 pt-4 text-xs text-gray-400">
             <svg
               className="h-3.5 w-3.5"

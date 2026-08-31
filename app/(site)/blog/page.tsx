@@ -62,8 +62,16 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500" />
       </section>
 
+      {/* Mobile Search + Topics — visible below lg only */}
+      <div className="mx-auto max-w-7xl px-5 pb-6 sm:px-6 lg:hidden">
+        <div className="space-y-3">
+          <SidebarSearch />
+          <ExploreTopics />
+        </div>
+      </div>
+
       {/* Main Content */}
-      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
           {/* Posts Grid */}
           <div>
@@ -75,11 +83,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </div>
             ) : (
               <>
-                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid gap-5 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {posts.map((post) => (
-                    <article key={post.id} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <article key={post.id} className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                       {post.featured_image ? (
-                        <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                        <div className="relative w-full overflow-hidden bg-slate-100 sm:h-[180px] h-[150px]">
                           <Image
                             src={post.featured_image}
                             alt=""
@@ -89,29 +97,33 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                           />
                         </div>
                       ) : (
-                        <div className="aspect-[16/10] bg-gradient-to-br from-purple-400 to-indigo-600" />
+                        <div className="w-full bg-gradient-to-br from-purple-400 to-indigo-600 sm:h-[180px] h-[150px]" />
                       )}
-                      <div className="flex flex-1 flex-col p-5">
-                        <h2 className="text-lg font-bold leading-snug text-slate-900 transition-colors line-clamp-2 group-hover:text-purple-700">
+                      <div className="flex flex-1 flex-col px-4 py-3 sm:p-4">
+                        <div className="mb-1.5 sm:mb-2 flex items-center justify-between">
+                          {post.category !== 'uncategorized' ? (
+                            <span className="rounded-full bg-purple-50 px-2 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide text-purple-700">
+                              {post.category.replace(/-/g, ' ')}
+                            </span>
+                          ) : (
+                            <span />
+                          )}
+                          <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-400">
+                            <svg className="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+                          </div>
+                        </div>
+                        <h2 className="text-[13px] sm:text-sm font-bold leading-snug text-slate-900 transition-colors line-clamp-2 group-hover:text-purple-700">
                           <Link href={`/blog/${post.slug}`} className="outline-none">
                             <span className="absolute inset-0 z-10" aria-hidden="true" />
                             {post.title}
                           </Link>
                         </h2>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500 line-clamp-2">
+                        <p className="mt-1 sm:mt-1.5 flex-1 text-[11px] sm:text-xs leading-relaxed text-slate-500 line-clamp-2">
                           {post.excerpt}
                         </p>
-                        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-400">
-                          <div className="flex items-center gap-1.5">
-                            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-                          </div>
-                          <Link href={`/blog/${post.slug}`} className="font-semibold text-purple-600 transition-colors hover:text-purple-800">
-                            Read →
-                          </Link>
-                        </div>
                       </div>
                     </article>
                   ))}
@@ -128,8 +140,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             )}
           </div>
 
-          {/* Sidebar */}
-          <aside className="space-y-6">
+          {/* Sidebar — visible on lg+ only */}
+          <aside className="hidden space-y-6 lg:block">
             {/* Search */}
             <div className="rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm">
               <h3 className="mb-3 text-lg font-bold text-slate-900">Search Articles</h3>
@@ -172,6 +184,39 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </div>
             </div>
           </aside>
+        </div>
+
+        {/* Mobile Editor's Picks — visible below lg only */}
+        <div className="mt-8 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm lg:hidden">
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
+            <span className="text-xl">⭐</span>
+            Editor&apos;s Picks
+          </h3>
+          <div className="space-y-4">
+            {editorPicks.map((post) => (
+              <Link key={post.id} href={`/blog/${post.slug}`} className="group flex gap-3">
+                <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                  {post.featured_image && (
+                    <Image
+                      src={post.featured_image}
+                      alt=""
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-110"
+                      sizes="56px"
+                    />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-sm font-semibold leading-snug text-slate-900 transition-colors line-clamp-2 group-hover:text-purple-700">
+                    {post.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {formatDate(post.published_at)}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -10,20 +10,20 @@ export const metadata: Metadata = {
 
 const COVERAGE = [
   {
-    title: 'Software Reviews',
-    description: 'Independent evaluations that help you choose software with confidence.',
+    title: 'Artificial Intelligence',
+    description: 'Breaking down the latest in AI tools, models, and what they mean for everyday users.',
   },
   {
-    title: 'Tech News',
-    description: 'Important technology stories explained clearly and without unnecessary noise.',
+    title: 'Software',
+    description: 'In-depth reviews and guides to help you pick the right software for any task.',
   },
   {
-    title: 'Tutorials',
-    description: 'Practical, step-by-step guidance for software, services, and digital tools.',
+    title: 'Apps',
+    description: 'Hands-on looks at mobile and desktop apps that simplify your daily routine.',
   },
   {
-    title: 'Tech Tips',
-    description: 'Useful advice that makes everyday technology easier, safer, and more productive.',
+    title: 'Comparisons',
+    description: 'Side-by-side breakdowns that make choosing between similar tools effortless.',
   },
 ]
 

@@ -34,7 +34,7 @@ export default function Hero({ post, readingMinutes }: HeroProps) {
         </div>
 
         {post.featured_image ? (
-          <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-[24px] bg-slate-100 shadow-xl ring-1 ring-white/80 lg:order-none lg:aspect-[1.4/1]" aria-hidden="true">
+          <div className="relative order-1 w-full overflow-hidden rounded-[24px] bg-slate-100 shadow-xl ring-1 ring-white/80 lg:order-none" style={{ aspectRatio: '4 / 3' }} aria-hidden="true">
             <Image
               src={post.featured_image}
               alt=""
@@ -45,7 +45,7 @@ export default function Hero({ post, readingMinutes }: HeroProps) {
             />
           </div>
         ) : (
-          <div className="order-1 aspect-[4/3] rounded-[24px] bg-gradient-to-br from-blue-400 to-violet-600 shadow-xl lg:order-none lg:aspect-[1.4/1]" aria-hidden="true" />
+          <div className="order-1 w-full rounded-[24px] bg-gradient-to-br from-blue-400 to-violet-600 shadow-xl lg:order-none" style={{ aspectRatio: '4 / 3' }} aria-hidden="true" />
         )}
       </div>
     </section>

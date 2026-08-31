@@ -202,7 +202,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <Suspense fallback={<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <div key={i} className="animate-pulse rounded-2xl border border-slate-100 bg-slate-50 p-5">
-              <div className="aspect-[16/10] rounded-xl bg-slate-200" />
+              <div className="w-full rounded-xl bg-slate-200" style={{ aspectRatio: '16 / 10' }} />
               <div className="mt-4 space-y-2">
                 <div className="h-4 w-24 rounded bg-slate-200" />
                 <div className="h-5 w-4/5 rounded bg-slate-200" />

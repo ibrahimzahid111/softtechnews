@@ -41,7 +41,7 @@ export default async function HomePage() {
       />
 
       {featured && (
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
           <Hero
             post={featured}
             readingMinutes={readingTime(featured.excerpt)}
@@ -54,12 +54,12 @@ export default async function HomePage() {
           <p className="text-gray-400">No posts published yet.</p>
         </div>
       ) : (
-        <div className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1160px] px-5 pt-4 sm:px-8 lg:px-12">
               <div className="mt-10">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">Latest</p>
                 <h2 className="mt-2 text-3xl font-black text-slate-950">Recent Articles</h2>
               </div>
-              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post, index) => (
                   <PostCard key={post.id} post={post} priority={index === 0} />
                 ))}
@@ -94,11 +94,31 @@ export default async function HomePage() {
                 <p className="text-xs font-extrabold uppercase tracking-wider text-brand-600">Who we are</p>
                 <h2 className="mt-3 text-3xl font-black text-slate-950">About Softtechnews</h2>
                 <p className="mt-5 leading-7 text-slate-600">
-                  Softtechnews is a tech and AI tutorials site for beginners, students, and small
-                  business owners. We publish simple, step-by-step guides on AI tools, software
-                  tutorials, Windows optimization, and productivity tips. Our goal is to help you
+                  <Link href="/about" className="font-semibold text-slate-800 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-brand-600 hover:decoration-brand-400">Softtechnews</Link> is a tech and AI tutorials site for beginners, students, and small
+                  business owners. We publish simple, step-by-step guides on{' '}
+                  <Link href="/category/artificial-intelligence" className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-brand-600 hover:decoration-brand-400">AI tools</Link>,{' '}
+                  <Link href="/category/software" className="font-medium text-slate-800 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-brand-600 hover:decoration-brand-400">software tutorials</Link>,{' '}
+                  Windows optimization, and productivity tips. Our goal is to help you
                   learn faster, work smarter, and avoid getting lost in complicated tech jargon.
                 </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link href="/category/artificial-intelligence" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                    AI Guides
+                  </Link>
+                  <Link href="/category/software" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                    Software Reviews
+                  </Link>
+                  <Link href="/category/apps" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                    App Guides
+                  </Link>
+                  <Link href="/category/comparisons" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                    Comparisons
+                  </Link>
+                </div>
               </div>
 
               <div>
@@ -109,6 +129,29 @@ export default async function HomePage() {
                   We research, test, and reference official documentation to bring you accurate,
                   up-to-date tutorials that you can trust.
                 </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link href="/blog/best-ai-for-beginners-chatgpt-claude-gemini" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    Best AI for Beginners
+                  </Link>
+                  <Link href="/blog/how-to-speed-up-windows-laptop" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    Speed Up Windows
+                  </Link>
+                  <Link href="/blog/how-to-use-canva-for-beginners" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    Canva for Beginners
+                  </Link>
+                  <a href="https://openai.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    OpenAI
+                    <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                  </a>
+                  <a href="https://anthropic.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700">
+                    Anthropic
+                    <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

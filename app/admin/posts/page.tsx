@@ -98,7 +98,7 @@ export default function PostsPage() {
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-2">
-                        <Link href={`/admin/posts/${post.id}/edit`}
+                        <Link href={`/admin/posts/${post.slug}/edit`}
                           className="rounded bg-blue-50 px-3 py-1 text-xs font-bold text-blue-600 hover:bg-blue-100">
                           Edit
                         </Link>

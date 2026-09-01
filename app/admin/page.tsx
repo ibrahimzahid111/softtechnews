@@ -65,7 +65,7 @@ export default function AdminPage() {
                   <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${post.published ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
                     {post.published ? 'Published' : 'Draft'}
                   </span>
-                  <Link href={`/admin/posts/${post.id}/edit`} className="text-xs font-bold text-blue-600 hover:text-blue-700">Edit</Link>
+                  <Link href={`/admin/posts/${post.slug}/edit`} className="text-xs font-bold text-blue-600 hover:text-blue-700">Edit</Link>
                 </div>
               </div>
             ))}

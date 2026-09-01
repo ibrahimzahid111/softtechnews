@@ -32,9 +32,15 @@ export async function PUT(request: Request, { params }: RouteContext) {
   if (!(await isAuthorized())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const [{ id }, body] = await Promise.all([params, request.json()])
   if (!body.title?.trim() || !body.slug?.trim() || !body.content?.trim()) return NextResponse.json({ error: 'Title, slug, and content are required.' }, { status: 400 })
+  if (!isDatabaseEnabled) return NextResponse.json({ error: 'Database not configured' }, { status: 503 })
   try {
-    const current = await prisma.post.findUnique({ where: { id }, select: { published: true, published_at: true } })
-    if (!current) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    let current = await prisma.post.findUnique({ where: { id }, select: { published: true, published_at: true } })
+    if (!current) {
+      const local = getLocalPost(id) ?? LOCAL_POSTS.find((p) => p.id === id)
+      if (!local) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+      await prisma.post.create({ data: { id, slug: local.slug, title: local.title, excerpt: local.excerpt, content: local.content, category: local.category, featured_image: local.featured_image, published: true, published_at: new Date(local.published_at), created_at: new Date(local.created_at) } })
+      current = { published: true, published_at: new Date(local.published_at) }
+    }
     const published = body.published ?? false
     const publishedAt = published
       ? body.published_at ? new Date(body.published_at) : current.published_at ?? new Date()

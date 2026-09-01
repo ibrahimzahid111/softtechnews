@@ -34,9 +34,9 @@ export async function PUT(request: Request, { params }: RouteContext) {
   if (!body.title?.trim() || !body.slug?.trim() || !body.content?.trim()) return NextResponse.json({ error: 'Title, slug, and content are required.' }, { status: 400 })
   if (!isDatabaseEnabled) return NextResponse.json({ error: 'Database not configured' }, { status: 503 })
   try {
-    const slug = body.slug as string
-    let existing = await prisma.post.findFirst({ where: { slug }, select: { id: true, published: true, published_at: true } })
-    if (!existing) existing = await prisma.post.findUnique({ where: { id }, select: { id: true, published: true, published_at: true } })
+    const urlParam = id
+    let existing = await prisma.post.findFirst({ where: { slug: urlParam }, select: { id: true, published: true, published_at: true } })
+    if (!existing) existing = await prisma.post.findUnique({ where: { id: urlParam }, select: { id: true, published: true, published_at: true } })
     if (!existing) {
       const local = getLocalPost(id) ?? LOCAL_POSTS.find((p) => p.id === id)
       if (local) {

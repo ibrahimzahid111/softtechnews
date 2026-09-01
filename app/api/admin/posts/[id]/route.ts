@@ -34,32 +34,23 @@ export async function PUT(request: Request, { params }: RouteContext) {
   if (!body.title?.trim() || !body.slug?.trim() || !body.content?.trim()) return NextResponse.json({ error: 'Title, slug, and content are required.' }, { status: 400 })
   if (!isDatabaseEnabled) return NextResponse.json({ error: 'Database not configured' }, { status: 503 })
   try {
-    let dbId: string | null = null
-    let current = await prisma.post.findUnique({ where: { id }, select: { id: true, published: true, published_at: true } })
-    if (current) {
-      dbId = current.id
-    } else {
-      const existing = await prisma.post.findFirst({ where: { slug: body.slug }, select: { id: true, published: true, published_at: true } })
-      if (existing) {
-        dbId = existing.id
-        current = existing
-      }
-    }
-    if (!current) {
+    const slug = body.slug as string
+    let existing = await prisma.post.findFirst({ where: { slug }, select: { id: true, published: true, published_at: true } })
+    if (!existing) existing = await prisma.post.findUnique({ where: { id }, select: { id: true, published: true, published_at: true } })
+    if (!existing) {
       const local = getLocalPost(id) ?? LOCAL_POSTS.find((p) => p.id === id)
       if (local) {
         const created = await prisma.post.create({ data: { id: crypto.randomUUID(), slug: local.slug, title: local.title, excerpt: local.excerpt, content: local.content, category: local.category, featured_image: local.featured_image, published: true, published_at: new Date(local.published_at) } })
-        dbId = created.id
-        current = { id: created.id, published: true, published_at: created.published_at }
+        existing = { id: created.id, published: true, published_at: created.published_at }
       }
     }
-    if (!dbId || !current) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    if (!existing) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     const published = body.published ?? false
     const publishedAt = published
-      ? body.published_at ? new Date(body.published_at) : current.published_at ?? new Date()
+      ? body.published_at ? new Date(body.published_at) : existing.published_at ?? new Date()
       : null
     await prisma.$transaction(async (tx) => {
-      await tx.post.update({ where: { id: dbId! }, data: {
+      await tx.post.update({ where: { id: existing!.id }, data: {
         title: body.title,
         slug: body.slug,
         excerpt: body.excerpt,
@@ -70,12 +61,12 @@ export async function PUT(request: Request, { params }: RouteContext) {
         published_at: publishedAt,
         updated_at: new Date(),
       } })
-      await tx.postTag.deleteMany({ where: { post_id: dbId! } })
-      if (body.tagIds?.length) await tx.postTag.createMany({ data: body.tagIds.map((tag_id: string) => ({ post_id: dbId!, tag_id })) })
-      await tx.postImage.deleteMany({ where: { post_id: dbId! } })
-      if (body.coverImages?.length) await tx.postImage.createMany({ data: body.coverImages.slice(0, 2).map((image: { url: string; alt_text?: string }) => ({ id: crypto.randomUUID(), post_id: dbId!, url: image.url, alt_text: image.alt_text || null })) })
-      await tx.seoMeta.deleteMany({ where: { post_id: dbId! } })
-      await tx.seoMeta.create({ data: { id: crypto.randomUUID(), post_id: dbId!, meta_title: body.seoTitle || null, meta_description: body.metaDescription || null, focus_keyword: body.focusKeyword || null, og_image: body.coverImages?.[0]?.url || body.featured_image || null } })
+      await tx.postTag.deleteMany({ where: { post_id: existing!.id } })
+      if (body.tagIds?.length) await tx.postTag.createMany({ data: body.tagIds.map((tag_id: string) => ({ post_id: existing!.id, tag_id })) })
+      await tx.postImage.deleteMany({ where: { post_id: existing!.id } })
+      if (body.coverImages?.length) await tx.postImage.createMany({ data: body.coverImages.slice(0, 2).map((image: { url: string; alt_text?: string }) => ({ id: crypto.randomUUID(), post_id: existing!.id, url: image.url, alt_text: image.alt_text || null })) })
+      await tx.seoMeta.deleteMany({ where: { post_id: existing!.id } })
+      await tx.seoMeta.create({ data: { id: crypto.randomUUID(), post_id: existing!.id, meta_title: body.seoTitle || null, meta_description: body.metaDescription || null, focus_keyword: body.focusKeyword || null, og_image: body.coverImages?.[0]?.url || body.featured_image || null } })
     })
     return NextResponse.json({ ok: true })
   } catch (error) {

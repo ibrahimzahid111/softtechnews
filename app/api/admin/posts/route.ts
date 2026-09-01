@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { isDatabaseEnabled, prisma } from '@/lib/prisma'
 import { cookies } from 'next/headers'
+import { LOCAL_POSTS } from '@/lib/local-content'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,7 +11,9 @@ async function isAuthorized() {
 
 export async function GET() {
   if (!(await isAuthorized())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  if (!isDatabaseEnabled) return NextResponse.json({ posts: [], error: 'DATABASE_URL not configured' })
+  if (!isDatabaseEnabled) {
+    return NextResponse.json({ posts: LOCAL_POSTS.map((p) => ({ id: p.id, slug: p.slug, title: p.title, excerpt: p.excerpt, featured_image: p.featured_image, category: p.category, published: true, published_at: p.published_at, created_at: p.created_at, updated_at: p.updated_at })) })
+  }
   try {
     const posts = await prisma.post.findMany({
       select: { id: true, slug: true, title: true, excerpt: true, featured_image: true, category: true, published: true, published_at: true, created_at: true, updated_at: true },

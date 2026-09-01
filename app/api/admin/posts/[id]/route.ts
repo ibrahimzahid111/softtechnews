@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { isDatabaseEnabled, prisma } from '@/lib/prisma'
 import { cookies } from 'next/headers'
+import { getLocalPost, LOCAL_POSTS } from '@/lib/local-content'
 
 type RouteContext = { params: Promise<{ id: string }> }
 
@@ -10,11 +11,21 @@ async function isAuthorized() {
 
 export async function GET(_request: Request, { params }: RouteContext) {
   if (!(await isAuthorized())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  if (!isDatabaseEnabled) return NextResponse.json({ error: 'Database not configured' }, { status: 503 })
   const { id } = await params
-  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
-  const post = await prisma.post.findFirst({ where: isUuid ? { id } : { slug: id }, include: { tags: { include: { tag: true } }, images: true, seo_meta: true } })
-  return post ? NextResponse.json({ post }) : NextResponse.json({ error: 'Not found' }, { status: 404 })
+  const include = { tags: { include: { tag: true } }, images: true, seo_meta: true } as const
+
+  if (isDatabaseEnabled) {
+    try {
+      let post = await prisma.post.findUnique({ where: { id }, include })
+      if (!post) post = await prisma.post.findFirst({ where: { slug: id }, include })
+      if (post) return NextResponse.json({ post })
+    } catch {}
+  }
+
+  const local = getLocalPost(id) ?? LOCAL_POSTS.find((p) => p.id === id) ?? null
+  if (local) return NextResponse.json({ post: { ...local, published: true } })
+
+  return NextResponse.json({ error: 'Not found' }, { status: 404 })
 }
 
 export async function PUT(request: Request, { params }: RouteContext) {

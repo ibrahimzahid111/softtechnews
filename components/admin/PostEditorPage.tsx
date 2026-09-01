@@ -13,7 +13,40 @@ import Placeholder from '@tiptap/extension-placeholder'
 import Underline from '@tiptap/extension-underline'
 import TextAlign from '@tiptap/extension-text-align'
 import Link from '@tiptap/extension-link'
-import { Extension } from '@tiptap/core'
+import { Extension, Node, mergeAttributes } from '@tiptap/core'
+
+const Figure = Node.create({
+  name: 'figure',
+  group: 'block',
+  content: 'inline*',
+  draggable: true,
+  addAttributes() {
+    return {
+      src: { default: null },
+      alt: { default: null },
+      title: { default: null },
+    }
+  },
+  parseHTML() {
+    return [
+      {
+        tag: 'figure',
+        getAttrs: (element) => {
+          const img = (element as HTMLElement).querySelector('img')
+          if (!img) return false
+          return {
+            src: img.getAttribute('src'),
+            alt: img.getAttribute('alt'),
+            title: img.getAttribute('title'),
+          }
+        },
+      },
+    ]
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['figure', mergeAttributes(HTMLAttributes), ['img', { src: HTMLAttributes.src, alt: HTMLAttributes.alt, title: HTMLAttributes.title }]]
+  },
+})
 
 type CategoryItem = { id: string; name: string; slug: string; count: number }
 type RightTab = 'post' | 'seo'
@@ -163,6 +196,9 @@ const editorStyles = `
   .tiptap pre code { background: transparent; padding: 0; }
   .tiptap a { color: #2563eb; text-decoration: underline; cursor: pointer; }
   .tiptap img { display: block; max-width: 100%; height: auto; border-radius: 0.5rem; }
+  .tiptap figure { margin: 1.5rem 0; }
+  .tiptap figure img { width: 100%; }
+  .tiptap figure figcaption { text-align: center; font-size: 0.875rem; color: #64748b; margin-top: 0.5rem; }
   .tiptap table { border-collapse: collapse; width: 100%; table-layout: fixed; }
   .tiptap th, .tiptap td { border: 1px solid #cbd5e1; padding: 0.5rem; vertical-align: top; }
   .tiptap th { background: #f8fafc; font-weight: 700; }
@@ -200,7 +236,8 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
         link: false,
         underline: false,
       }),
-      Image.configure({ inline: false, allowBase64: true }),
+      Image.configure({ inline: true, allowBase64: true }),
+      Figure,
       Table.configure({ resizable: true }),
       TableRow,
       TableCell,

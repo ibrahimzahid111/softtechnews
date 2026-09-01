@@ -86,7 +86,7 @@ export const getSeoMeta = cache((postId: string): Promise<SeoMeta | null> => {
       where: { post_id: postId },
       select: {
         id: true, post_id: true, meta_title: true, meta_description: true,
-        og_title: true, og_description: true, og_image: true, canonical_url: true, created_at: true,
+        og_title: true, og_description: true, og_image: true, canonical_url: true, focus_keyword: true, created_at: true,
       },
     })
     return seo ? ({ ...seo, created_at: seo.created_at.toISOString() } as SeoMeta) : null

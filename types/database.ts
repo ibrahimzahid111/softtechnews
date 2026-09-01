@@ -28,6 +28,7 @@ export interface SeoMeta {
   og_description: string | null
   og_image: string | null
   canonical_url: string | null
+  focus_keyword: string | null
   created_at: string
 }
 

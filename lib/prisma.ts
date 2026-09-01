@@ -5,7 +5,8 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 export const isDatabaseEnabled = Boolean(process.env.DATABASE_URL)
 
 function prismaDatabaseUrl() {
-  const value = process.env.DATABASE_URL
+  const directUrl = process.env.DIRECT_URL
+  const value = directUrl || process.env.DATABASE_URL
   if (!value) return undefined
   try {
     const url = new URL(value)

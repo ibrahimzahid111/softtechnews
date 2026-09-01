@@ -48,7 +48,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
     if (!current) {
       const local = getLocalPost(id) ?? LOCAL_POSTS.find((p) => p.id === id)
       if (local) {
-        const created = await prisma.post.create({ data: { slug: local.slug, title: local.title, excerpt: local.excerpt, content: local.content, category: local.category, featured_image: local.featured_image, published: true, published_at: new Date(local.published_at) } })
+        const created = await prisma.post.create({ data: { id: crypto.randomUUID(), slug: local.slug, title: local.title, excerpt: local.excerpt, content: local.content, category: local.category, featured_image: local.featured_image, published: true, published_at: new Date(local.published_at) } })
         dbId = created.id
         current = { id: created.id, published: true, published_at: created.published_at }
       }

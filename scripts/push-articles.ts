@@ -27,7 +27,7 @@ async function main() {
       } else {
         await prisma.post.create({
           data: {
-            id: post.id,
+            id: crypto.randomUUID(),
             slug: post.slug,
             title: post.title,
             excerpt: post.excerpt || '',

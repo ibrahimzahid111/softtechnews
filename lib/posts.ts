@@ -54,14 +54,17 @@ const listSelect = { id: true, slug: true, title: true, excerpt: true, featured_
 const memCache = new Map<string, { data: unknown; ts: number }>()
 const CACHE_TTL = 60_000
 
-function withCache<T>(key: string, fn: () => Promise<T>): Promise<T> {
-  if (!isDatabaseEnabled) return fn()
+function withCache<T>(key: string, fn: () => Promise<T>, fallback: T): Promise<T> {
+  if (!isDatabaseEnabled) return Promise.resolve(fallback)
   const now = Date.now()
   const hit = memCache.get(key)
   if (hit && now - hit.ts < CACHE_TTL) return Promise.resolve(hit.data as T)
   return fn().then((data) => {
     memCache.set(key, { data, ts: Date.now() })
     return data
+  }).catch(() => {
+    memCache.set(key, { data: fallback, ts: Date.now() })
+    return fallback
   })
 }
 
@@ -71,33 +74,23 @@ export const getPostBySlug = cache((slug: string): Promise<Post | null> => {
     return Promise.resolve(post ? normalizePost(post) : null)
   }
   return withCache(`post:${slug}`, async () => {
-    try {
-      const post = await prisma.post.findFirst({ where: { slug, published: true, published_at: { lte: new Date() } } })
-      return post ? normalizePost(serializePost(post) as Post) : null
-    } catch (error) {
-      console.error(`Error fetching post "${slug}":`, error)
-      return null
-    }
-  })
+    const post = await prisma.post.findFirst({ where: { slug, published: true, published_at: { lte: new Date() } } })
+    return post ? normalizePost(serializePost(post) as Post) : null
+  }, null)
 })
 
 export const getSeoMeta = cache((postId: string): Promise<SeoMeta | null> => {
   if (!isDatabaseEnabled) return Promise.resolve(null)
   return withCache(`seo:${postId}`, async () => {
-    try {
-      const seo = await prisma.seoMeta.findFirst({
-        where: { post_id: postId },
-        select: {
-          id: true, post_id: true, meta_title: true, meta_description: true,
-          og_title: true, og_description: true, og_image: true, canonical_url: true, created_at: true,
-        },
-      })
-      return seo ? ({ ...seo, created_at: seo.created_at.toISOString() } as SeoMeta) : null
-    } catch (error) {
-      console.error(`Error fetching SEO metadata for ${postId}:`, error)
-      return null
-    }
-  })
+    const seo = await prisma.seoMeta.findFirst({
+      where: { post_id: postId },
+      select: {
+        id: true, post_id: true, meta_title: true, meta_description: true,
+        og_title: true, og_description: true, og_image: true, canonical_url: true, created_at: true,
+      },
+    })
+    return seo ? ({ ...seo, created_at: seo.created_at.toISOString() } as SeoMeta) : null
+  }, null)
 })
 
 export function getPaginatedPosts(page: number, categorySlug?: string) {
@@ -117,76 +110,51 @@ export function getPaginatedPosts(page: number, categorySlug?: string) {
         ? { category: categorySlug, slug: { notIn: [...COMPARISON_SLUG_LIST] } }
         : {}
     const where = { published: true, published_at: { lte: new Date() }, ...categoryWhere }
-    try {
-      const [rows, totalCount] = await prisma.$transaction([
-        prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, skip: from, take: POSTS_PER_PAGE }),
-        prisma.post.count({ where }),
-      ])
-  const posts = rows.map((post) => {
-    const serialized = serializePost(post) as PostListItem
-    return normalizePost(serialized)
-  })
-      return { posts, totalCount, totalPages: Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE)) }
-    } catch (error) {
-      console.error('Error fetching posts:', error)
-      return { posts: [], totalCount: 0, totalPages: 0 }
-    }
-  })
+    const [rows, totalCount] = await prisma.$transaction([
+      prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, skip: from, take: POSTS_PER_PAGE }),
+      prisma.post.count({ where }),
+    ])
+    const posts = rows.map((post) => {
+      const serialized = serializePost(post) as PostListItem
+      return normalizePost(serialized)
+    })
+    return { posts, totalCount, totalPages: Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE)) }
+  }, { posts: [], totalCount: 0, totalPages: 0 })
 }
 
 export const getLatestPosts = cache((limit = POSTS_PER_PAGE): Promise<PostListItem[]> => {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS.slice(0, limit).map(normalizePost))
   return withCache(`latest:${limit}`, async () => {
-    try {
-      const rows = await prisma.post.findMany({ where: { published: true, published_at: { lte: new Date() } }, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
-      return rows.map((post) => {
-        const serialized = serializePost(post) as PostListItem
-        return normalizePost(serialized)
-      })
-    } catch (error) {
-      console.error('Error fetching latest posts:', error)
-      return []
-    }
-  })
+    const rows = await prisma.post.findMany({ where: { published: true, published_at: { lte: new Date() } }, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
+    return rows.map((post) => {
+      const serialized = serializePost(post) as PostListItem
+      return normalizePost(serialized)
+    })
+  }, [])
 })
 
 export function getFeaturedPost(): Promise<Post | null> {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS[0] ? normalizePost(LOCAL_POSTS[0]) : null)
   return withCache('featured', async () => {
-    try {
-      const post = await prisma.post.findFirst({ where: { published: true, published_at: { lte: new Date() } }, orderBy: { published_at: 'desc' } })
-      return post ? normalizePost(serializePost(post) as Post) : null
-    } catch (error) {
-      console.error('Error fetching featured post:', error)
-      return null
-    }
-  })
+    const post = await prisma.post.findFirst({ where: { published: true, published_at: { lte: new Date() } }, orderBy: { published_at: 'desc' } })
+    return post ? normalizePost(serializePost(post) as Post) : null
+  }, null)
 }
 
 export const getCategories = cache((): Promise<Category[]> => {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_CATEGORIES.filter((c) => !['cybersecurity', 'programming'].includes(c.slug)))
   return withCache('categories', async () => {
-    try {
-      const rows = await prisma.category.findMany({ orderBy: { name: 'asc' } })
-      return rows.map((category) => ({ ...category, created_at: category.created_at.toISOString() })) as Category[]
-    } catch (error) {
-      console.error('Error fetching categories:', error)
-      return []
-    }
-  })
+    const rows = await prisma.category.findMany({ orderBy: { name: 'asc' } })
+    return rows.map((category) => ({ ...category, created_at: category.created_at.toISOString() })) as Category[]
+  }, [])
 })
 
 export function getCategoryBySlug(slug: string): Promise<Category | null> {
   if (!isDatabaseEnabled) return Promise.resolve(LOCAL_CATEGORIES.find((c) => c.slug === slug) ?? null)
   return withCache(`category:${slug}`, async () => {
-    try {
-      const category = await prisma.category.findUnique({ where: { slug } })
-      return category ? ({ ...category, created_at: category.created_at.toISOString() } as Category) : null
-    } catch (error) {
-      console.error(`Error fetching category "${slug}":`, error)
-      return null
-    }
-  })
+    const category = await prisma.category.findUnique({ where: { slug } })
+    return category ? ({ ...category, created_at: category.created_at.toISOString() } as Category) : null
+  }, null)
 }
 
 export const getRelatedPosts = cache((category: string, excludeSlug: string, limit = 3): Promise<PostListItem[]> => {
@@ -195,14 +163,9 @@ export const getRelatedPosts = cache((category: string, excludeSlug: string, lim
     const where = category === 'comparisons'
       ? { published: true, published_at: { lte: new Date() }, slug: { in: [...COMPARISON_SLUG_LIST], not: excludeSlug } }
       : { published: true, published_at: { lte: new Date() }, category, slug: { notIn: [...COMPARISON_SLUG_LIST], not: excludeSlug } }
-    try {
-      const rows = await prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
-      return rows.map((post) => normalizePost(serializePost(post) as PostListItem))
-    } catch (error) {
-      console.error('Error fetching related posts:', error)
-      return []
-    }
-  })
+    const rows = await prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
+    return rows.map((post) => normalizePost(serializePost(post) as PostListItem))
+  }, [])
 })
 
 export function searchPosts(term: string, page = 1) {
@@ -220,17 +183,12 @@ export function searchPosts(term: string, page = 1) {
     const from = (safePage - 1) * POSTS_PER_PAGE
     if (!cleaned) return { posts: [], totalCount: 0, totalPages: 0 }
     const where = { published: true, published_at: { lte: new Date() }, OR: [{ title: { contains: cleaned, mode: 'insensitive' as const } }, { excerpt: { contains: cleaned, mode: 'insensitive' as const } }] }
-    try {
-      const [rows, totalCount] = await prisma.$transaction([
-        prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, skip: from, take: POSTS_PER_PAGE }),
-        prisma.post.count({ where }),
-      ])
-      return { posts: rows.map((post) => normalizePost(serializePost(post) as PostListItem)), totalCount, totalPages: Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE)) }
-    } catch (error) {
-      console.error('Error searching posts:', error)
-      return { posts: [], totalCount: 0, totalPages: 0 }
-    }
-  })
+    const [rows, totalCount] = await prisma.$transaction([
+      prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, skip: from, take: POSTS_PER_PAGE }),
+      prisma.post.count({ where }),
+    ])
+    return { posts: rows.map((post) => normalizePost(serializePost(post) as PostListItem)), totalCount, totalPages: Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE)) }
+  }, { posts: [], totalCount: 0, totalPages: 0 })
 }
 
 export function readingTime(content: string | null | undefined): number {

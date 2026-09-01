@@ -22,7 +22,7 @@ export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
     datasources: prismaDatabaseUrl() ? { db: { url: prismaDatabaseUrl() } } : undefined,
-    log: process.env.NODE_ENV === 'development' ? ['error'] : ['error'],
+    log: process.env.NODE_ENV === 'development' ? [] : ['error'],
   })
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma

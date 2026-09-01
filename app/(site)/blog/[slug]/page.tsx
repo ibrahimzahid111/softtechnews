@@ -215,9 +215,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <h2 className="mb-8 text-xl font-bold tracking-tight text-gray-900">
                 Related articles
               </h2>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((item) => (
-                  <PostCard key={item.id} post={item} showCategory={false} showDate={false} />
+<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((item, index) => (
+                  <div key={item.id} className={index === 2 ? 'hidden lg:block' : ''}>
+                    <PostCard post={item} showCategory={false} showDate={false} />
+                  </div>
                 ))}
               </div>
             </section>

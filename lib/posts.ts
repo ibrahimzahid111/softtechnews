@@ -54,6 +54,16 @@ const listSelect = { id: true, slug: true, title: true, excerpt: true, featured_
 const memCache = new Map<string, { data: unknown; ts: number }>()
 const CACHE_TTL = 60_000
 
+function localPublishedPosts() {
+  const now = Date.now()
+  return LOCAL_POSTS
+    .filter((post) => {
+      const publishedAt = new Date(post.published_at).getTime()
+      return Number.isFinite(publishedAt) && publishedAt <= now
+    })
+    .map(normalizePost)
+}
+
 function withCache<T>(key: string, fn: () => Promise<T>, fallback: T): Promise<T> {
   if (!isDatabaseEnabled) return Promise.resolve(fallback)
   const now = Date.now()
@@ -75,8 +85,13 @@ export const getPostBySlug = cache((slug: string): Promise<Post | null> => {
   }
   return withCache(`post:${slug}`, async () => {
     const post = await prisma.post.findFirst({ where: { slug, published: true, published_at: { lte: new Date() } } })
-    return post ? normalizePost(serializePost(post) as Post) : null
-  }, null)
+    if (post) return normalizePost(serializePost(post) as Post)
+    const localPost = getLocalPost(slug)
+    return localPost ? normalizePost(localPost) : null
+  }, (() => {
+    const localPost = getLocalPost(slug)
+    return localPost ? normalizePost(localPost) : null
+  })())
 })
 
 export const getSeoMeta = cache((postId: string): Promise<SeoMeta | null> => {
@@ -97,7 +112,7 @@ export function getPaginatedPosts(page: number, categorySlug?: string) {
   if (!isDatabaseEnabled) {
     const safePage = Math.max(1, Math.floor(page) || 1)
     const from = (safePage - 1) * POSTS_PER_PAGE
-    const posts = LOCAL_POSTS.map(normalizePost)
+    const posts = localPublishedPosts()
     const matching = categorySlug ? posts.filter((post) => post.category === categorySlug) : posts
     return Promise.resolve({ posts: matching.slice(from, from + POSTS_PER_PAGE), totalCount: matching.length, totalPages: Math.max(1, Math.ceil(matching.length / POSTS_PER_PAGE)) })
   }
@@ -114,31 +129,52 @@ export function getPaginatedPosts(page: number, categorySlug?: string) {
       prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, skip: from, take: POSTS_PER_PAGE }),
       prisma.post.count({ where }),
     ])
+    if (totalCount === 0) {
+      const fallbackPosts = localPublishedPosts()
+      const fallbackMatching = categorySlug ? fallbackPosts.filter((post) => post.category === categorySlug) : fallbackPosts
+      return {
+        posts: fallbackMatching.slice(from, from + POSTS_PER_PAGE),
+        totalCount: fallbackMatching.length,
+        totalPages: Math.max(1, Math.ceil(fallbackMatching.length / POSTS_PER_PAGE)),
+      }
+    }
     const posts = rows.map((post) => {
       const serialized = serializePost(post) as PostListItem
       return normalizePost(serialized)
     })
     return { posts, totalCount, totalPages: Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE)) }
-  }, { posts: [], totalCount: 0, totalPages: 0 })
+  }, (() => {
+    const safePage = Math.max(1, Math.floor(page) || 1)
+    const from = (safePage - 1) * POSTS_PER_PAGE
+    const fallbackPosts = localPublishedPosts()
+    const fallbackMatching = categorySlug ? fallbackPosts.filter((post) => post.category === categorySlug) : fallbackPosts
+    return {
+      posts: fallbackMatching.slice(from, from + POSTS_PER_PAGE),
+      totalCount: fallbackMatching.length,
+      totalPages: Math.max(1, Math.ceil(fallbackMatching.length / POSTS_PER_PAGE)),
+    }
+  })())
 }
 
 export const getLatestPosts = cache((limit = POSTS_PER_PAGE): Promise<PostListItem[]> => {
-  if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS.slice(0, limit).map(normalizePost))
+  if (!isDatabaseEnabled) return Promise.resolve(localPublishedPosts().slice(0, limit))
   return withCache(`latest:${limit}`, async () => {
     const rows = await prisma.post.findMany({ where: { published: true, published_at: { lte: new Date() } }, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
+    if (rows.length === 0) return localPublishedPosts().slice(0, limit)
     return rows.map((post) => {
       const serialized = serializePost(post) as PostListItem
       return normalizePost(serialized)
     })
-  }, [])
+  }, localPublishedPosts().slice(0, limit))
 })
 
 export function getFeaturedPost(): Promise<Post | null> {
-  if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS[0] ? normalizePost(LOCAL_POSTS[0]) : null)
+  if (!isDatabaseEnabled) return Promise.resolve(localPublishedPosts()[0] ?? null)
   return withCache('featured', async () => {
     const post = await prisma.post.findFirst({ where: { published: true, published_at: { lte: new Date() } }, orderBy: { published_at: 'desc' } })
-    return post ? normalizePost(serializePost(post) as Post) : null
-  }, null)
+    if (post) return normalizePost(serializePost(post) as Post)
+    return localPublishedPosts()[0] ?? null
+  }, localPublishedPosts()[0] ?? null)
 }
 
 export const getCategories = cache((): Promise<Category[]> => {
@@ -158,14 +194,15 @@ export function getCategoryBySlug(slug: string): Promise<Category | null> {
 }
 
 export const getRelatedPosts = cache((category: string, excludeSlug: string, limit = 3): Promise<PostListItem[]> => {
-  if (!isDatabaseEnabled) return Promise.resolve(LOCAL_POSTS.map(normalizePost).filter((p) => p.category === category && p.slug !== excludeSlug).slice(0, limit))
+  if (!isDatabaseEnabled) return Promise.resolve(localPublishedPosts().filter((p) => p.category === category && p.slug !== excludeSlug).slice(0, limit))
   return withCache(`related:${category}:${excludeSlug}:${limit}`, async () => {
     const where = category === 'comparisons'
       ? { published: true, published_at: { lte: new Date() }, slug: { in: [...COMPARISON_SLUG_LIST], not: excludeSlug } }
       : { published: true, published_at: { lte: new Date() }, category, slug: { notIn: [...COMPARISON_SLUG_LIST], not: excludeSlug } }
     const rows = await prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
+    if (rows.length === 0) return localPublishedPosts().filter((p) => p.category === category && p.slug !== excludeSlug).slice(0, limit)
     return rows.map((post) => normalizePost(serializePost(post) as PostListItem))
-  }, [])
+  }, localPublishedPosts().filter((p) => p.category === category && p.slug !== excludeSlug).slice(0, limit))
 })
 
 export function searchPosts(term: string, page = 1) {
@@ -174,7 +211,7 @@ export function searchPosts(term: string, page = 1) {
     const safePage = Math.max(1, Math.floor(page) || 1)
     const from = (safePage - 1) * POSTS_PER_PAGE
     if (!cleaned) return Promise.resolve({ posts: [], totalCount: 0, totalPages: 0 })
-    const matching = LOCAL_POSTS.map(normalizePost).filter((post) => `${post.title} ${post.excerpt} ${stripHtml(post.content)}`.toLowerCase().includes(cleaned.toLowerCase()))
+    const matching = localPublishedPosts().filter((post) => `${post.title} ${post.excerpt} ${stripHtml(post.content)}`.toLowerCase().includes(cleaned.toLowerCase()))
     return Promise.resolve({ posts: matching.slice(from, from + POSTS_PER_PAGE), totalCount: matching.length, totalPages: Math.max(1, Math.ceil(matching.length / POSTS_PER_PAGE)) })
   }
   return withCache(`search:${term}:${page}`, async () => {
@@ -187,8 +224,19 @@ export function searchPosts(term: string, page = 1) {
       prisma.post.findMany({ where, select: listSelect, orderBy: { published_at: 'desc' }, skip: from, take: POSTS_PER_PAGE }),
       prisma.post.count({ where }),
     ])
+    if (totalCount === 0) {
+      const fallbackMatching = localPublishedPosts().filter((post) => `${post.title} ${post.excerpt} ${stripHtml(post.content)}`.toLowerCase().includes(cleaned.toLowerCase()))
+      return { posts: fallbackMatching.slice(from, from + POSTS_PER_PAGE), totalCount: fallbackMatching.length, totalPages: Math.max(1, Math.ceil(fallbackMatching.length / POSTS_PER_PAGE)) }
+    }
     return { posts: rows.map((post) => normalizePost(serializePost(post) as PostListItem)), totalCount, totalPages: Math.max(1, Math.ceil(totalCount / POSTS_PER_PAGE)) }
-  }, { posts: [], totalCount: 0, totalPages: 0 })
+  }, (() => {
+    const cleaned = term.trim()
+    const safePage = Math.max(1, Math.floor(page) || 1)
+    const from = (safePage - 1) * POSTS_PER_PAGE
+    if (!cleaned) return { posts: [], totalCount: 0, totalPages: 0 }
+    const fallbackMatching = localPublishedPosts().filter((post) => `${post.title} ${post.excerpt} ${stripHtml(post.content)}`.toLowerCase().includes(cleaned.toLowerCase()))
+    return { posts: fallbackMatching.slice(from, from + POSTS_PER_PAGE), totalCount: fallbackMatching.length, totalPages: Math.max(1, Math.ceil(fallbackMatching.length / POSTS_PER_PAGE)) }
+  })())
 }
 
 export function readingTime(content: string | null | undefined): number {

@@ -13,9 +13,9 @@ import Placeholder from '@tiptap/extension-placeholder'
 import Underline from '@tiptap/extension-underline'
 import TextAlign from '@tiptap/extension-text-align'
 import Link from '@tiptap/extension-link'
-import { Extension, Node, mergeAttributes } from '@tiptap/core'
+import { Extension, Node as TiptapNode, mergeAttributes } from '@tiptap/core'
 
-const Figure = Node.create({
+const Figure = TiptapNode.create({
   name: 'figure',
   group: 'block',
   content: 'inline*',

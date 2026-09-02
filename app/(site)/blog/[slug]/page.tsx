@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -177,25 +176,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.title}
           </h1>
 
-          {post.excerpt && (
-            <p className="mt-4 text-pretty text-lg leading-relaxed text-gray-500">
-              {post.excerpt}
-            </p>
-          )}
         </header>
 
-        {post.featured_image && (
-          <div className="relative mb-10 aspect-video overflow-hidden rounded-3xl bg-gray-100 shadow-card">
-            <Image
-              src={post.featured_image}
-              alt=""
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 768px) 100vw, 768px"
-            />
-          </div>
-        )}
 
         <div className="prose-custom pb-10" dangerouslySetInnerHTML={{ __html: safeContent }} />
 

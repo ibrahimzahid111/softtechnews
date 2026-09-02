@@ -40,6 +40,7 @@ export default function Hero({ post, readingMinutes }: HeroProps) {
               alt=""
               fill
               priority
+              loading="eager"
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />

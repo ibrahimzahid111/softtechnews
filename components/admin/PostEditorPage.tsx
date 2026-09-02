@@ -117,6 +117,9 @@ function generateSlug(title: string) {
     .replace(/(^-|-$)/g, '')
 }
 
+function normalizeEditorContent(content: string): string {
+  return content.replace(/<figure(?:\s[^>]*)?>\s*(<img\b[^>]*>)\s*(?:<figcaption[\s\S]*?<\/figcaption>\s*)?<\/figure>/gi, '$1')
+}
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
 function ToolbarButton({ onClick, active, disabled, children, title }: {
@@ -297,7 +300,10 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
             setTitle(p.title || '')
             setSlug(p.slug || '')
             setExcerpt(p.excerpt || '')
-            setKeyword(p.seo_meta?.focus_keyword || '')
+            const focusKeyword = Array.isArray(p.seo_meta)
+              ? p.seo_meta[0]?.focus_keyword || ''
+              : p.seo_meta?.focus_keyword || ''
+            setKeyword(focusKeyword)
             setCategory(p.category || '')
             setFeaturedImage(p.featured_image || '')
             setPublished(!!p.published)
@@ -309,7 +315,7 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
             setEditorContent(p.content || '')
 
             if (editor) {
-              editor.commands.setContent(p.content || '', { emitUpdate: false })
+              editor.commands.setContent(normalizeEditorContent(p.content || ''), { emitUpdate: false })
             }
           }
         } catch {
@@ -325,7 +331,7 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
     if (!editor || !isEdit || !editorContent) return
     const current = editor.getHTML()
     if (current === '<p></p>' || current === '') {
-      editor.commands.setContent(editorContent, { emitUpdate: false })
+      editor.commands.setContent(normalizeEditorContent(editorContent), { emitUpdate: false })
     }
   }, [editor, isEdit, editorContent])
 
@@ -737,3 +743,4 @@ function SidebarSection({ title, children }: { title: string; children: React.Re
     </div>
   )
 }
+

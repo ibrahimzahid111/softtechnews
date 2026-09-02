@@ -10,6 +10,7 @@ export default function PostsPage() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all')
+  const [currentPage, setCurrentPage] = useState(1)
 
   useEffect(() => {
     let active = true
@@ -40,6 +41,11 @@ export default function PostsPage() {
     return matchesSearch && matchesStatus
   })
 
+  const pageSize = 20
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const page = Math.min(currentPage, totalPages)
+  const visiblePosts = filtered.slice((page - 1) * pageSize, page * pageSize)
+
   return (
     <div className="p-5 sm:p-8">
       <div className="flex items-center justify-between mb-6">
@@ -52,13 +58,13 @@ export default function PostsPage() {
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
         <input
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => { setSearch(e.target.value); setCurrentPage(1) }}
           placeholder="Search posts..."
           className="flex-1 rounded-lg border border-slate-200 px-4 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
         />
         <div className="flex gap-1 rounded-lg border border-slate-200 bg-white p-1">
           {(['all', 'published', 'draft'] as const).map((s) => (
-            <button key={s} onClick={() => setStatusFilter(s)}
+            <button key={s} onClick={() => { setStatusFilter(s); setCurrentPage(1) }}
               className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize ${statusFilter === s ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
               {s}
             </button>
@@ -84,7 +90,7 @@ export default function PostsPage() {
               ) : filtered.length === 0 ? (
                 <tr><td colSpan={5} className="px-5 py-8 text-center text-slate-400">No posts found</td></tr>
               ) : (
-                filtered.map((post) => (
+                visiblePosts.map((post) => (
                   <tr key={post.id} className="border-t border-slate-100 hover:bg-slate-50">
                     <td className="px-5 py-3 font-semibold max-w-xs truncate">{post.title}</td>
                     <td className="px-5 py-3 text-slate-500">{post.category || '—'}</td>
@@ -119,6 +125,20 @@ export default function PostsPage() {
           </table>
         </div>
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2 py-5" aria-label="Posts pagination">
+          <button disabled={page === 1} onClick={() => setCurrentPage(page - 1)} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40">Previous</button>
+          {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+            <button key={pageNumber} onClick={() => setCurrentPage(pageNumber)} aria-current={pageNumber === page ? 'page' : undefined} className={`rounded-lg px-3 py-2 text-sm font-semibold ${pageNumber === page ? 'bg-brand-600 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+              {pageNumber}
+            </button>
+          ))}
+          <button disabled={page === totalPages} onClick={() => setCurrentPage(page + 1)} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40">Next</button>
+        </div>
+      )}
+
+
     </div>
   )
 }

@@ -19,8 +19,12 @@ export default function PostsPage() {
       setLoading(true)
       try {
         const res = await fetch('/api/admin/posts')
-        const data = await res.json()
-        if (!res.ok) throw new Error(data.error || 'Unable to load posts')
+        const responseText = await res.text()
+        let data: { posts?: Post[]; error?: string } = {}
+        try { data = JSON.parse(responseText) } catch {
+          throw new Error(`Posts API returned an invalid response (${res.status}). Restart or redeploy the app.`)
+        }
+        if (!res.ok) throw new Error(data.error || `Unable to load posts (${res.status})`)
         if (active) setPosts(data.posts || [])
       } catch (error) {
         if (active) setLoadError(error instanceof Error ? error.message : 'Unable to load posts')

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { isDatabaseEnabled, prisma } from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import { getLocalPost, LOCAL_POSTS } from '@/lib/local-content'
+import { getSupabaseAdmin } from '@/lib/supabase-admin'
 
 type RouteContext = { params: Promise<{ id: string }> }
 
@@ -57,8 +58,10 @@ export async function PUT(request: Request, { params }: RouteContext) {
         content: body.content,
         category: body.category,
         featured_image: body.featured_image,
-        published,
-        published_at: publishedAt,
+        published: body.published ?? false,
+        published_at: body.published
+          ? body.published_at ? new Date(body.published_at).toISOString() : new Date().toISOString()
+          : null,
         updated_at: new Date(),
       } })
       await tx.postTag.deleteMany({ where: { post_id: existing!.id } })
@@ -70,7 +73,35 @@ export async function PUT(request: Request, { params }: RouteContext) {
     })
     return NextResponse.json({ ok: true })
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
+    // Prisma may be unavailable when the Supabase pooler is down. The REST
+    // endpoint uses the same database but does not depend on the PostgreSQL
+    // connection, so keep editing available through that path.
+    try {
+      const supabase = getSupabaseAdmin()
+      const update = {
+        title: body.title,
+        slug: body.slug,
+        excerpt: body.excerpt,
+        content: body.content,
+        category: body.category,
+        featured_image: body.featured_image,
+        published: body.published ?? false,
+        published_at: body.published
+          ? body.published_at ? new Date(body.published_at).toISOString() : new Date().toISOString()
+          : null,
+        updated_at: new Date().toISOString(),
+      }
+      const { data, error: restError } = await supabase
+        .from('posts')
+        .update(update)
+        .or(`id.eq.${id},slug.eq.${id}`)
+        .select('id')
+      if (restError) throw restError
+      if (!data?.length) return NextResponse.json({ error: 'Post not found' }, { status: 404 })
+      return NextResponse.json({ ok: true, storage: 'supabase-rest' })
+    } catch (fallbackError) {
+      return NextResponse.json({ error: fallbackError instanceof Error ? fallbackError.message : (error instanceof Error ? error.message : 'Database error') }, { status: 500 })
+    }
   }
 }
 

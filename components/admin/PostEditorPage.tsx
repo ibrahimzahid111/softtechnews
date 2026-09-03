@@ -51,6 +51,7 @@ const Figure = TiptapNode.create({
 type CategoryItem = { id: string; name: string; slug: string; count: number }
 type RightTab = 'post' | 'seo'
 type SeoItem = { label: string; ok: boolean; detail: string }
+type MediaItem = { id: string; url: string; alt_text?: string | null }
 
 const TableDeleteKey = Extension.create({
   name: 'tableDeleteKey',
@@ -221,6 +222,9 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
   const [keyword, setKeyword] = useState('')
   const [category, setCategory] = useState('')
   const [featuredImage, setFeaturedImage] = useState('')
+  const [showMediaPicker, setShowMediaPicker] = useState(false)
+  const [mediaItems, setMediaItems] = useState<MediaItem[]>([])
+  const [mediaLoading, setMediaLoading] = useState(false)
   const [published, setPublished] = useState(false)
   const [publishDate, setPublishDate] = useState('')
   const [originalTitle, setOriginalTitle] = useState('')
@@ -381,6 +385,21 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
       }
     } catch {
       setUploadError('Featured image upload failed: Network error')
+    }
+  }
+
+  async function openMediaPicker() {
+    setShowMediaPicker(true)
+    setMediaLoading(true)
+    try {
+      const res = await fetch('/api/admin/media')
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not load media library')
+      setMediaItems(data.media || [])
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : 'Could not load media library')
+    } finally {
+      setMediaLoading(false)
     }
   }
 
@@ -654,13 +673,32 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
                       </button>
                     </div>
                   ) : (
-                    <label className="flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-slate-300 p-6 hover:border-blue-400 hover:bg-blue-50/30">
+                    <div className="space-y-2">
+                    <label className="flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-slate-300 p-5 hover:border-blue-400 hover:bg-blue-50/30">
                       <svg className="mb-2 h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                       <span className="text-xs font-semibold text-slate-500">Set featured image</span>
                       <input type="file" accept="image/*" onChange={uploadFeaturedImage} className="sr-only" />
                     </label>
+                    <button type="button" onClick={openMediaPicker} className="w-full rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100">
+                      Choose from media library
+                    </button>
+                    </div>
                   )}
                 </SidebarSection>
+
+                {showMediaPicker && (
+                  <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-4">
+                    <div className="max-h-[80vh] w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl">
+                      <div className="flex items-center justify-between border-b p-4">
+                        <h2 className="font-bold text-slate-800">Choose featured image</h2>
+                        <button type="button" onClick={() => setShowMediaPicker(false)} className="text-xl text-slate-400 hover:text-slate-700">×</button>
+                      </div>
+                      <div className="max-h-[65vh] overflow-y-auto p-4">
+                        {mediaLoading ? <p className="py-8 text-center text-sm text-slate-400">Loading media...</p> : mediaItems.length === 0 ? <p className="py-8 text-center text-sm text-slate-400">No media files found. Upload an image first.</p> : <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{mediaItems.map((item) => <button type="button" key={item.id} onClick={() => { setFeaturedImage(item.url); setShowMediaPicker(false) }} className="overflow-hidden rounded-lg border border-slate-200 text-left hover:border-blue-500 hover:ring-2 hover:ring-blue-200"><img src={item.url} alt={item.alt_text || ''} className="aspect-video w-full object-cover" /><span className="block truncate p-2 text-xs text-slate-600">{item.alt_text || 'Untitled'}</span></button>)}</div>}
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <button onClick={() => setShowExcerpt(!showExcerpt)}
                   className="flex w-full items-center justify-between border-b border-slate-200 py-3 text-sm font-bold text-slate-800">

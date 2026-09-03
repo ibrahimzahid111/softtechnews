@@ -13,6 +13,9 @@ const nextConfig = {
     ]
   },
   images: {
+    // CMS images are hosted remotely (Supabase Storage). Serving them
+    // directly avoids Next's optimizer rejecting otherwise valid storage URLs.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

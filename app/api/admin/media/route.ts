@@ -21,10 +21,10 @@ export async function GET() {
 
 export async function DELETE(request: Request) {
   if (!(await isAuthorized())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  if (!isDatabaseEnabled) return NextResponse.json({ error: 'DATABASE_URL not configured' }, { status: 503 })
-  const { id } = await request.json()
+  const { id, url } = await request.json()
   if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 })
   try {
+    if (!isDatabaseEnabled) throw new Error('Use storage fallback')
     const item = await prisma.media.findUnique({ where: { id } })
     if (!item) return NextResponse.json({ error: 'Media not found' }, { status: 404 })
     const marker = '/storage/v1/object/public/images/'
@@ -33,7 +33,18 @@ export async function DELETE(request: Request) {
     await prisma.media.delete({ where: { id } })
     return NextResponse.json({ ok: true })
   } catch (error) {
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
+    try {
+      const storage = getSupabaseAdmin()
+      const mediaUrl = String(url || '')
+      const marker = '/storage/v1/object/public/images/'
+      const path = mediaUrl.split(marker)[1]
+      if (path) await storage.storage.from('images').remove([path])
+      const { error: restError } = await storage.from('media').delete().eq('id', id)
+      if (restError) throw restError
+      return NextResponse.json({ ok: true, storage: 'supabase-rest' })
+    } catch (fallbackError) {
+      return NextResponse.json({ error: fallbackError instanceof Error ? fallbackError.message : (error instanceof Error ? error.message : 'Database error') }, { status: 500 })
+    }
   }
 }
 

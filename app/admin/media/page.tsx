@@ -8,33 +8,38 @@ export default function MediaPage() {
   const [media, setMedia] = useState<MediaItem[]>([])
   const [loading, setLoading] = useState(true)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     let active = true
-    const backfillAndFetch = async () => {
+    const fetchMedia = async () => {
       setLoading(true)
       try {
-        await fetch('/api/admin/media/backfill', { method: 'POST' })
         const res = await fetch('/api/admin/media')
         const data = await res.json()
         if (active) setMedia(data.media || [])
       } catch { /* ignore */ }
       if (active) setLoading(false)
     }
-    backfillAndFetch()
+    fetchMedia()
     return () => { active = false }
   }, [])
 
   async function deleteMedia(id: string) {
     if (!confirm('Delete this media file?')) return
     try {
-      await fetch('/api/admin/media', {
+      setError('')
+      const res = await fetch('/api/admin/media', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify({ id, url: media.find((m) => m.id === id)?.url }),
       })
-      setMedia(media.filter((m) => m.id !== id))
-    } catch { /* ignore */ }
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Delete failed')
+      setMedia((items) => items.filter((m) => m.id !== id))
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : 'Delete failed')
+    }
   }
 
   function copyUrl(url: string, id: string) {
@@ -47,6 +52,7 @@ export default function MediaPage() {
     <div className="p-5 sm:p-8">
       <div className="mb-6">
         <h1 className="text-2xl font-black">Media Library</h1>
+        {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       </div>
 
       {loading ? (

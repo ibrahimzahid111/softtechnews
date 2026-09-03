@@ -5,8 +5,10 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 export const isDatabaseEnabled = Boolean(process.env.DATABASE_URL)
 
 function prismaDatabaseUrl() {
-  const directUrl = process.env.DIRECT_URL
-  const value = directUrl || process.env.DATABASE_URL
+  // DATABASE_URL is the runtime connection (usually Supabase's pooler).
+  // DIRECT_URL is intended for migrations and may not be reachable from the
+  // application host, so do not prefer it for normal Prisma queries.
+  const value = process.env.DATABASE_URL || process.env.DIRECT_URL
   if (!value) return undefined
   try {
     const url = new URL(value)

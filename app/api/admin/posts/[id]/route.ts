@@ -3,6 +3,7 @@ import { isDatabaseEnabled, prisma } from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import { getLocalPost, LOCAL_POSTS } from '@/lib/local-content'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
+import { revalidatePath } from 'next/cache'
 
 type RouteContext = { params: Promise<{ id: string }> }
 
@@ -71,6 +72,9 @@ export async function PUT(request: Request, { params }: RouteContext) {
       await tx.seoMeta.deleteMany({ where: { post_id: existing!.id } })
       await tx.seoMeta.create({ data: { id: crypto.randomUUID(), post_id: existing!.id, meta_title: body.seoTitle || null, meta_description: body.metaDescription || null, focus_keyword: body.focusKeyword || null, og_image: body.coverImages?.[0]?.url || body.featured_image || null } })
     })
+    revalidatePath(`/blog/${body.slug}`)
+    revalidatePath(`/admin/preview/${body.slug}`)
+    revalidatePath('/')
     return NextResponse.json({ ok: true })
   } catch (error) {
     // Prisma may be unavailable when the Supabase pooler is down. The REST
@@ -98,6 +102,9 @@ export async function PUT(request: Request, { params }: RouteContext) {
         .select('id')
       if (restError) throw restError
       if (!data?.length) return NextResponse.json({ error: 'Post not found' }, { status: 404 })
+      revalidatePath(`/blog/${body.slug}`)
+      revalidatePath(`/admin/preview/${body.slug}`)
+      revalidatePath('/')
       return NextResponse.json({ ok: true, storage: 'supabase-rest' })
     } catch (fallbackError) {
       return NextResponse.json({ error: fallbackError instanceof Error ? fallbackError.message : (error instanceof Error ? error.message : 'Database error') }, { status: 500 })

@@ -52,6 +52,11 @@ export async function PUT(request: Request, { params }: RouteContext) {
       }
     }
     if (!existing) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    // Keep the previous URL around so a slug edit cannot leave the old
+    // cached page (and its old content) visible after saving.
+    const previousSlug = urlParam
+    const previousPost = await prisma.post.findUnique({ where: { id: existing.id }, select: { slug: true } })
+    const oldSlug = previousPost?.slug || previousSlug
     const published = body.published ?? false
     const publishedAt = published
       ? body.published_at ? new Date(body.published_at) : existing.published_at ?? new Date()
@@ -78,6 +83,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
       await tx.seoMeta.create({ data: { id: crypto.randomUUID(), post_id: existing!.id, meta_title: body.seoTitle || null, meta_description: body.metaDescription || null, focus_keyword: body.focusKeyword || null, og_image: body.coverImages?.[0]?.url || body.featured_image || null } })
     })
     revalidatePath(`/blog/${body.slug}`)
+    if (oldSlug !== body.slug) revalidatePath(`/blog/${oldSlug}`)
     revalidatePath(`/admin/preview/${body.slug}`)
     revalidatePath('/')
     return NextResponse.json({ ok: true })
@@ -108,6 +114,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
       if (restError) throw restError
       if (!data?.length) return NextResponse.json({ error: 'Post not found' }, { status: 404 })
       revalidatePath(`/blog/${body.slug}`)
+      if (id !== body.slug) revalidatePath(`/blog/${id}`)
       revalidatePath(`/admin/preview/${body.slug}`)
       revalidatePath('/')
       return NextResponse.json({ ok: true, storage: 'supabase-rest' })

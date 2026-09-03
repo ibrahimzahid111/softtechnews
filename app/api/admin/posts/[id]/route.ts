@@ -21,7 +21,12 @@ export async function GET(_request: Request, { params }: RouteContext) {
       let post = await prisma.post.findUnique({ where: { id }, include })
       if (!post) post = await prisma.post.findFirst({ where: { slug: id }, include })
       if (post) return NextResponse.json({ post })
-    } catch {}
+    } catch {
+      try {
+        const { data, error } = await getSupabaseAdmin().from('posts').select('*').or(`id.eq.${id},slug.eq.${id}`).maybeSingle()
+        if (!error && data) return NextResponse.json({ post: data })
+      } catch {}
+    }
   }
 
   const local = getLocalPost(id) ?? LOCAL_POSTS.find((p) => p.id === id) ?? null

@@ -3,6 +3,7 @@ import type { Category, Post, SeoMeta } from '@/types/database'
 import { isDatabaseEnabled, prisma } from './prisma'
 import { stripHtml } from './sanitize'
 import { getLocalPost, LOCAL_CATEGORIES, LOCAL_POSTS } from './local-content'
+import { getSupabaseAdmin } from './supabase-admin'
 
 export const POSTS_PER_PAGE = 9
 
@@ -84,7 +85,14 @@ export const getPostBySlug = cache((slug: string): Promise<Post | null> => {
     return Promise.resolve(post ? normalizePost(post) : null)
   }
   return withCache(`post:${slug}`, async () => {
-    const post = await prisma.post.findFirst({ where: { slug, published: true, published_at: { lte: new Date() } } })
+    let post
+    try {
+      post = await prisma.post.findFirst({ where: { slug, published: true, published_at: { lte: new Date() } } })
+    } catch {
+      const { data, error } = await getSupabaseAdmin().from('posts').select('*').eq('slug', slug).eq('published', true).lte('published_at', new Date().toISOString()).maybeSingle()
+      if (error) throw error
+      post = data as Post | null
+    }
     if (post) return normalizePost(serializePost(post) as Post)
     const localPost = getLocalPost(slug)
     return localPost ? normalizePost(localPost) : null

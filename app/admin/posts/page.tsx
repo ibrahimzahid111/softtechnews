@@ -8,6 +8,7 @@ type Post = { id: string; slug: string; title: string; excerpt: string; category
 export default function PostsPage() {
   const [posts, setPosts] = useState<Post[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all')
   const [currentPage, setCurrentPage] = useState(1)
@@ -19,8 +20,11 @@ export default function PostsPage() {
       try {
         const res = await fetch('/api/admin/posts')
         const data = await res.json()
+        if (!res.ok) throw new Error(data.error || 'Unable to load posts')
         if (active) setPosts(data.posts || [])
-      } catch { /* ignore */ }
+      } catch (error) {
+        if (active) setLoadError(error instanceof Error ? error.message : 'Unable to load posts')
+      }
       if (active) setLoading(false)
     }
     load()
@@ -87,6 +91,8 @@ export default function PostsPage() {
             <tbody>
               {loading ? (
                 <tr><td colSpan={5} className="px-5 py-8 text-center text-slate-400">Loading...</td></tr>
+              ) : loadError ? (
+                <tr><td colSpan={5} className="px-5 py-8 text-center text-red-500">{loadError}</td></tr>
               ) : filtered.length === 0 ? (
                 <tr><td colSpan={5} className="px-5 py-8 text-center text-slate-400">No posts found</td></tr>
               ) : (

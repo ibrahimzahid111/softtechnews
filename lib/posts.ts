@@ -53,7 +53,9 @@ function serializePost<T extends { published_at: Date | string | null; created_a
 const listSelect = { id: true, slug: true, title: true, excerpt: true, featured_image: true, category: true, published_at: true } as const
 
 const memCache = new Map<string, { data: unknown; ts: number }>()
-const CACHE_TTL = 60_000
+// Post edits must be visible immediately from the admin editor. A process
+// cache here can otherwise keep serving the previous article after save.
+const CACHE_TTL = 0
 
 function localPublishedPosts() {
   const now = Date.now()

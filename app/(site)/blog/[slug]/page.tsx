@@ -15,7 +15,10 @@ import {
 } from '@/lib/posts'
 import { SITE, SITE_URL, absoluteUrl } from '@/lib/site'
 
-export const revalidate = 3600
+// Articles are edited from the admin panel; always render the current record
+// instead of serving an older ISR snapshot after an edit.
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 // Slugs published after the last build should still render, not 404.
 export const dynamicParams = true
 

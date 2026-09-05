@@ -108,11 +108,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <a href={`mailto:${SITE.email}`} className={linkClass}>
-                  {SITE.email}
-                </a>
-              </li>
             </ul>
           </div>
         </div>

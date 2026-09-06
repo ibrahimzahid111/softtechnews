@@ -113,7 +113,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 border-t border-white/10 pt-8 text-center">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-300">
             &copy; 2026 Flunton · Built by{' '}
             <a
               href="https://techzonemedia.com/"

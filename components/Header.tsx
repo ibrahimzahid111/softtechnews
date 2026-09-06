@@ -10,7 +10,7 @@ export default function Header() {
       var header = document.getElementById('site-header');
       if (!header) return;
       var previousY = window.scrollY;
-      var scheduled = false;
+      var timer;
       function update() {
         var currentY = window.scrollY;
         var delta = currentY - previousY;
@@ -20,12 +20,10 @@ export default function Header() {
           header.classList.toggle('-translate-y-full', delta > 0);
           previousY = currentY;
         }
-        scheduled = false;
       }
       window.addEventListener('scroll', function () {
-        if (scheduled) return;
-        scheduled = true;
-        window.requestAnimationFrame(update);
+        clearTimeout(timer);
+        timer = window.setTimeout(update, 80);
       }, { passive: true });
     })();
   `
@@ -34,7 +32,7 @@ export default function Header() {
     <>
       <header
         id="site-header"
-        className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 transition-transform duration-200 will-change-transform backdrop-blur-xl"
+        className="sticky top-0 z-50 border-b border-slate-100 bg-white transition-transform duration-200 will-change-transform"
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-5 sm:px-8 lg:px-12">
         <Link href="/" className="group relative flex shrink-0 items-center gap-2 pr-1 transition-transform duration-300 active:scale-95">

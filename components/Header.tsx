@@ -1,51 +1,11 @@
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
 import Navigation from './Navigation'
-
-const SearchPanel = dynamic(() => import('./SearchPanel'), { ssr: false })
+import SearchPanel from './SearchPanel'
 
 export default function Header() {
-  const [hidden, setHidden] = useState(false)
-  const lastScrollY = useRef(0)
-  const ticking = useRef(false)
-
-  useEffect(() => {
-    lastScrollY.current = window.scrollY
-
-    function updateHeader() {
-      const currentScrollY = window.scrollY
-      const scrollDelta = currentScrollY - lastScrollY.current
-
-      if (currentScrollY <= 16) {
-        setHidden(false)
-      } else if (Math.abs(scrollDelta) >= 8) {
-        setHidden(scrollDelta > 0)
-        lastScrollY.current = currentScrollY
-      }
-
-      ticking.current = false
-    }
-
-    function onScroll() {
-      if (ticking.current) return
-      ticking.current = true
-      window.requestAnimationFrame(updateHeader)
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <header
-      className={`sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-xl transition-transform duration-200 ${
-        hidden ? '-translate-y-full' : 'translate-y-0'
-      }`}
-    >
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-5 sm:px-8 lg:px-12">
         <Link href="/" className="group relative flex shrink-0 items-center gap-2 pr-1 transition-transform duration-300 active:scale-95">
           <Image

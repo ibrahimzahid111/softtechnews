@@ -42,7 +42,7 @@ export default function PostCard({ post, priority = false, showCategory = true, 
             <span />
           )}
           {showDate && date && (
-            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-400">
+            <div className="flex items-center gap-1 text-[10px] text-slate-600 sm:text-[11px]">
               <svg
                 className="h-2.5 w-2.5 sm:h-3 sm:w-3"
                 fill="none"

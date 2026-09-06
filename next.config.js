@@ -13,9 +13,8 @@ const nextConfig = {
     ]
   },
   images: {
-    // CMS images are hosted remotely (Supabase Storage). Serving them
-    // directly avoids Next's optimizer rejecting otherwise valid storage URLs.
-    unoptimized: true,
+    // Let Next resize and modernize CMS images before sending them to mobile
+    // devices. The remote patterns below allow Supabase Storage URLs safely.
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

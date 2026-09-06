@@ -53,10 +53,9 @@ export default function Header() {
             alt="SoftTechNews Icon"
             width={34}
             height={34}
-            loading="eager"
             className="h-8 w-8 object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="font-[family-name:var(--font-space-grotesk)] whitespace-nowrap text-base sm:text-[1.0625rem] font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600">
+          <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600 sm:text-[1.0625rem]">
             Soft<span className="inline-block bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent italic pr-0.5">TechNews</span>
           </span>
         </Link>

@@ -52,6 +52,7 @@ type CategoryItem = { id: string; name: string; slug: string; count: number }
 type RightTab = 'post' | 'seo'
 type SeoItem = { label: string; ok: boolean; detail: string }
 type MediaItem = { id: string; url: string; alt_text?: string | null }
+type MediaPickerMode = 'featured' | 'content'
 
 const TableDeleteKey = Extension.create({
   name: 'tableDeleteKey',
@@ -104,6 +105,13 @@ function analyzeSeo(post: { title: string; slug: string; excerpt: string; conten
   else items.push({ label: 'Featured Image', ok: false, detail: 'Add one' })
   if (post.category) items.push({ label: 'Category', ok: true, detail: `"${post.category}"` })
   else items.push({ label: 'Category', ok: false, detail: 'Assign one' })
+  const links = Array.from((post.content || '').matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi), (match) => match[1])
+  const internalLinks = links.filter((href) => href.startsWith('/') || href.startsWith('#') || href.startsWith('?') || href.toLowerCase().includes('softtechnews')).length
+  const externalLinks = links.length - internalLinks
+  if (internalLinks > 0) items.push({ label: 'Internal Links', ok: true, detail: `${internalLinks} found` })
+  else items.push({ label: 'Internal Links', ok: false, detail: 'Add at least 1 link to another page on your site' })
+  if (externalLinks > 0) items.push({ label: 'External Links', ok: true, detail: `${externalLinks} found` })
+  else items.push({ label: 'External Links', ok: false, detail: 'Add at least 1 link to a useful external source' })
   const score = Math.round((items.filter((i) => i.ok).length / items.length) * 100)
   return { score, items }
 }
@@ -223,6 +231,7 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
   const [category, setCategory] = useState('')
   const [featuredImage, setFeaturedImage] = useState('')
   const [showMediaPicker, setShowMediaPicker] = useState(false)
+  const [mediaPickerMode, setMediaPickerMode] = useState<MediaPickerMode>('featured')
   const [mediaItems, setMediaItems] = useState<MediaItem[]>([])
   const [mediaLoading, setMediaLoading] = useState(false)
   const [published, setPublished] = useState(false)
@@ -388,7 +397,8 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
     }
   }
 
-  async function openMediaPicker() {
+  async function openMediaPicker(mode: MediaPickerMode = 'featured') {
+    setMediaPickerMode(mode)
     setShowMediaPicker(true)
     setMediaLoading(true)
     try {
@@ -401,6 +411,15 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
     } finally {
       setMediaLoading(false)
     }
+  }
+
+  function selectMedia(item: MediaItem) {
+    if (mediaPickerMode === 'content') {
+      editor?.chain().focus().setImage({ src: item.url, alt: item.alt_text || '' }).run()
+    } else {
+      setFeaturedImage(item.url)
+    }
+    setShowMediaPicker(false)
   }
 
   function addImageByUrl() {
@@ -591,6 +610,9 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
           <ToolbarButton onClick={addImageByUrl} title="Insert Image by URL">
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
           </ToolbarButton>
+          <ToolbarButton onClick={() => openMediaPicker('content')} title="Insert Image from Media Library">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2-2v12a2 2 0 002 2z" /></svg>
+          </ToolbarButton>
           <div className="mx-1 h-5 w-px bg-slate-200" />
           <ToolbarButton onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} title="Align Left">
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path d="M17 10H3M21 6H3M21 14H3M17 18H3" /></svg>
@@ -679,7 +701,7 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
                       <span className="text-xs font-semibold text-slate-500">Set featured image</span>
                       <input type="file" accept="image/*" onChange={uploadFeaturedImage} className="sr-only" />
                     </label>
-                    <button type="button" onClick={openMediaPicker} className="w-full rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100">
+                    <button type="button" onClick={() => openMediaPicker('featured')} className="w-full rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100">
                       Choose from media library
                     </button>
                     </div>
@@ -690,11 +712,11 @@ export default function PostEditorPage({ editId }: { editId?: string }) {
                   <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-4">
                     <div className="max-h-[80vh] w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl">
                       <div className="flex items-center justify-between border-b p-4">
-                        <h2 className="font-bold text-slate-800">Choose featured image</h2>
+                        <h2 className="font-bold text-slate-800">{mediaPickerMode === 'content' ? 'Insert image from media library' : 'Choose featured image'}</h2>
                         <button type="button" onClick={() => setShowMediaPicker(false)} className="text-xl text-slate-400 hover:text-slate-700">×</button>
                       </div>
                       <div className="max-h-[65vh] overflow-y-auto p-4">
-                        {mediaLoading ? <p className="py-8 text-center text-sm text-slate-400">Loading media...</p> : mediaItems.length === 0 ? <p className="py-8 text-center text-sm text-slate-400">No media files found. Upload an image first.</p> : <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{mediaItems.map((item) => <button type="button" key={item.id} onClick={() => { setFeaturedImage(item.url); setShowMediaPicker(false) }} className="overflow-hidden rounded-lg border border-slate-200 text-left hover:border-blue-500 hover:ring-2 hover:ring-blue-200"><img src={item.url} alt={item.alt_text || ''} className="aspect-video w-full object-cover" /><span className="block truncate p-2 text-xs text-slate-600">{item.alt_text || 'Untitled'}</span></button>)}</div>}
+                        {mediaLoading ? <p className="py-8 text-center text-sm text-slate-400">Loading media...</p> : mediaItems.length === 0 ? <p className="py-8 text-center text-sm text-slate-400">No media files found. Upload an image first.</p> : <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{mediaItems.map((item) => <button type="button" key={item.id} onClick={() => selectMedia(item)} className="overflow-hidden rounded-lg border border-slate-200 text-left hover:border-blue-500 hover:ring-2 hover:ring-blue-200"><img src={item.url} alt={item.alt_text || ''} className="aspect-video w-full object-cover" /><span className="block truncate p-2 text-xs text-slate-600">{item.alt_text || 'Untitled'}</span></button>)}</div>}
                       </div>
                     </div>
                   </div>

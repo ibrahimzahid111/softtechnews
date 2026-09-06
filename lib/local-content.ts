@@ -31,7 +31,7 @@ export const LOCAL_POSTS: Post[] = [
       <p>Before diving into solutions, it helps to understand why laptops slow down in the first place. Over weeks and months, your system accumulates temporary files, unnecessary startup programs, outdated drivers, and fragmented data. Each of these factors chips away at performance until one day you realize your laptop takes three minutes to open a web browser.</p>
       <p>Understanding the root causes makes it easier to <strong>speed up Windows laptop</strong> performance because you can target specific problems instead of guessing. The good news is that most slowdowns are reversible with a few strategic changes.</p>
 
-      <h2>1. Clean Up Your Hard Drive with Disk Cleanup</h2>
+      <h2>1. Clean Up Your Hard Drive with <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows" target="_blank" rel="noopener noreferrer">Disk Cleanup</a></h2>
       <p>Laptops get slow because of clutter. Temporary files, old downloads, system cache files, and leftover program data pile up over time and eat into your available storage space. When your hard drive is nearly full, Windows struggles to find space for virtual memory and temporary files, which directly impacts performance.</p>
       <p>Windows has a built-in Disk Cleanup tool that makes this process simple. Here is how to use it to <strong>speed up Windows laptop</strong> performance:</p>
       <ul>
@@ -49,7 +49,7 @@ export const LOCAL_POSTS: Post[] = [
       <h2>3. Limit Startup Programs Using Task Manager</h2>
       <p>Some programs configure themselves to start automatically when you turn on your laptop. Too many startup programs means your laptop takes forever to boot and continues running slow even after it finishes starting up.</p>
       <ul>
-        <li>Press <strong>Ctrl + Shift + Esc</strong> to open Task Manager</li>
+        <li>Press <strong>Ctrl + Shift + Esc</strong> to open <a href="https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows" target="_blank" rel="noopener noreferrer">Task Manager</a></li>
         <li>Click on the <strong>Startup</strong> tab to see all programs that launch at boot</li>
         <li>Right-click any program you do not need at startup and select <strong>Disable</strong></li>
       </ul>
@@ -57,7 +57,7 @@ export const LOCAL_POSTS: Post[] = [
 
       <h2>4. Update Windows and Device Drivers</h2>
       <p>Keeping your system updated is more important than most people realize. Windows updates fix bugs, patch security vulnerabilities, and often include performance improvements. Outdated drivers can cause hardware conflicts, random crashes, and sluggish performance.</p>
-      <p>Go to <strong>Settings &gt; Windows Update</strong> and check for updates. Install everything available. Then visit your laptop manufacturer's website to download the latest drivers for your graphics card, chipset, and network adapter. This simple maintenance step can help <strong>speed up Windows laptop</strong> performance and prevent future issues.</p>
+      <p>Go to <strong>Settings &gt; <a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-update-faq" target="_blank" rel="noopener noreferrer">Windows Update</a></strong> and check for updates. Install everything available. Then visit your laptop manufacturer's website to download the latest drivers for your graphics card, chipset, and network adapter. This simple maintenance step can help <strong>speed up Windows laptop</strong> performance and prevent future issues.</p>
 
       <h2>5. Switch to Lighter Programs</h2>
       <p>Some applications are resource hogs. A web browser loaded with dozens of extensions, a full-featured video editor for simple trimming, or an antivirus suite with excessive real-time scanning can all slow your system down significantly.</p>
@@ -71,7 +71,7 @@ export const LOCAL_POSTS: Post[] = [
       <p>Windows includes visual effects like shadows, animations, transparency, and smooth scrolling. These make the interface look polished but consume GPU and CPU resources, especially on older or budget laptops.</p>
       <ul>
         <li>Press <strong>Windows + S</strong> and type "Performance"</li>
-        <li>Open <strong>Adjust the appearance and performance of Windows</strong></li>
+        <li>Open <a href="https://support.microsoft.com/en-gb/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96" target="_blank" rel="noopener noreferrer"><strong>Adjust the appearance and performance of Windows</strong></a></li>
         <li>Select <strong>Adjust for best performance</strong> or manually choose which effects to keep</li>
       </ul>
       <p>Your laptop might look slightly plainer, but it will run smoother and more responsively. This adjustment is especially helpful when trying to <strong>speed up Windows laptop</strong> machines that are five years old or more.</p>

@@ -1,24 +1,37 @@
-'use client'
-
-import Script from 'next/script'
-
 const GOOGLE_ANALYTICS_ID = 'G-MQPNHB4HBN'
-const ADSENSE_PUBLISHER_ID = '' // ← paste your ca-pub-XXXXXXXXXXXXXXXX here
 
 export default function SettingsScripts() {
-  return (
-    <>
-      {GOOGLE_ANALYTICS_ID && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`} strategy="lazyOnload" />
-          <Script id="google-analytics" strategy="lazyOnload">
-            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GOOGLE_ANALYTICS_ID}');`}
-          </Script>
-        </>
-      )}
-      {ADSENSE_PUBLISHER_ID && (
-        <Script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}`} crossOrigin="anonymous" />
-      )}
-    </>
-  )
+  if (!GOOGLE_ANALYTICS_ID) return null
+
+  // Keep analytics out of the critical rendering path. It loads after the
+  // visitor interacts or once the initial page has been idle for a while.
+  const loader = `
+    (function () {
+      var loaded = false;
+      var timer;
+      var events = ['pointerdown', 'touchstart', 'keydown'];
+      function loadAnalytics() {
+        if (loaded) return;
+        loaded = true;
+        clearTimeout(timer);
+        events.forEach(function (event) {
+          window.removeEventListener(event, loadAnalytics);
+        });
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', '${GOOGLE_ANALYTICS_ID}');
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}';
+        document.head.appendChild(script);
+      }
+      events.forEach(function (event) {
+        window.addEventListener(event, loadAnalytics, { once: true, passive: true });
+      });
+      timer = window.setTimeout(loadAnalytics, 8000);
+    })();
+  `
+
+  return <script dangerouslySetInnerHTML={{ __html: loader }} />
 }

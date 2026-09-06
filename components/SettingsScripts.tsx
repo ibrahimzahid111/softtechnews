@@ -1,3 +1,5 @@
+import Script from 'next/script'
+
 const GOOGLE_ANALYTICS_ID = 'G-MQPNHB4HBN'
 
 export default function SettingsScripts() {
@@ -33,5 +35,9 @@ export default function SettingsScripts() {
     })();
   `
 
-  return <script dangerouslySetInnerHTML={{ __html: loader }} />
+  return (
+    <Script id="deferred-google-analytics" strategy="afterInteractive">
+      {loader}
+    </Script>
+  )
 }

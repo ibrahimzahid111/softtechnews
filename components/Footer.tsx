@@ -22,7 +22,7 @@ const FOOTER_CATEGORIES = [
 export default function Footer() {
   const categories = FOOTER_CATEGORIES
 
-  const linkClass = 'text-sm text-gray-400 transition-colors hover:text-white'
+  const linkClass = 'text-sm text-gray-300 transition-colors hover:text-white'
   const headingClass = 'mb-5 text-sm font-bold text-white'
 
   return (
@@ -45,7 +45,7 @@ export default function Footer() {
                 </span>
               </div>
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-400">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-300">
               Independent tech journalism. We cover software, AI, cybersecurity, and the future of
               computing with integrity.
             </p>

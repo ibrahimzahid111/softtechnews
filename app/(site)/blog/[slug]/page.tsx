@@ -53,11 +53,21 @@ export async function generateMetadata({
     seo?.meta_description ?? post.excerpt ?? stripHtml(post.content).slice(0, 160)
   const image = seo?.og_image ?? post.featured_image ?? undefined
 
+  const customCanonical = seo?.canonical_url
+  const canonical = customCanonical && (() => {
+    try {
+      const parsed = new URL(customCanonical, SITE_URL)
+      return parsed.origin === SITE_URL && parsed.pathname === `/blog/${post.slug}` ? parsed.pathname : `/blog/${post.slug}`
+    } catch {
+      return `/blog/${post.slug}`
+    }
+  })()
+
   return {
     title: seo?.meta_title ?? post.title,
     description,
     alternates: {
-      canonical: seo?.canonical_url ?? `/blog/${post.slug}`,
+      canonical,
     },
     openGraph: {
       type: 'article',

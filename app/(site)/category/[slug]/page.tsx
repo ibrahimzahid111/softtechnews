@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Pagination from '@/components/Pagination'
 import SidebarSearch from '@/components/SidebarSearch'
 import ExploreTopics from '@/components/ExploreTopics'
 import {
-  getCategories,
   getCategoryBySlug,
   getPaginatedPosts,
   humanizeSlug,
@@ -44,11 +44,15 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const [{ slug }, { page: pageParam }] = await Promise.all([params, searchParams])
   const page = parsePageParam(pageParam)
 
-  const [{ posts, totalCount, totalPages }, category, categories] = await Promise.all([
+  const [{ posts, totalCount, totalPages }, category] = await Promise.all([
     getPaginatedPosts(page, slug),
     getCategoryBySlug(slug),
-    getCategories(),
   ])
+
+  // Unknown slugs must be real 404s, not empty category pages that look valid
+  // to crawlers. This also prevents the route from becoming a soft-404 sink.
+  if (!category || totalCount === 0) notFound()
+  if (page > totalPages) notFound()
 
   const editorPicks = posts.slice(0, 3)
   const name = category?.name ?? humanizeSlug(slug)

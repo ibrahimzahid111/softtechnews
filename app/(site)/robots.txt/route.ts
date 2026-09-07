@@ -8,6 +8,8 @@ Allow: /
 Disallow: /admin
 Disallow: /login
 Disallow: /api/
+Disallow: /author/
+Disallow: /feed/
 
 Sitemap: https://softtechnews.com/sitemap.xml`
 

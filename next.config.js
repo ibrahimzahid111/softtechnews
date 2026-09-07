@@ -3,11 +3,57 @@ const nextConfig = {
   reactStrictMode: false,
   poweredByHeader: false,
   compress: true,
+  trailingSlash: false,
   async redirects() {
     return [
       {
         source: '/about-us',
         destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/about-us/',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/category/beginner-friendly-software-comparisons',
+        destination: '/category/comparisons',
+        permanent: true,
+      },
+      {
+        source: '/category/beginner-friendly-software-comparisons/',
+        destination: '/category/comparisons',
+        permanent: true,
+      },
+      {
+        source: '/category/best-apps-software-for-low-spec-or-old-laptops',
+        destination: '/category/software',
+        permanent: true,
+      },
+      {
+        source: '/category/best-apps-software-for-low-spec-or-old-laptops/',
+        destination: '/category/software',
+        permanent: true,
+      },
+      {
+        source: '/10-hidden-windows-11-settings-that-make-laptop-faster',
+        destination: '/blog/10-hidden-windows-11-settings-that-make-laptop-faster',
+        permanent: true,
+      },
+      {
+        source: '/10-hidden-windows-11-settings-that-make-laptop-faster/',
+        destination: '/blog/10-hidden-windows-11-settings-that-make-laptop-faster',
+        permanent: true,
+      },
+      {
+        source: '/google-docs-tips-and-tricks',
+        destination: '/blog/google-docs-vs-microsoft-word',
+        permanent: true,
+      },
+      {
+        source: '/google-docs-tips-and-tricks/',
+        destination: '/blog/google-docs-vs-microsoft-word',
         permanent: true,
       },
     ]

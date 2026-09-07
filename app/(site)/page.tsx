@@ -9,10 +9,18 @@ import { SITE, SITE_URL } from '@/lib/site'
 // Rebuild at most hourly so new posts appear without a redeploy.
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: SITE.title,
-  description: SITE.description,
-  alternates: { canonical: '/' },
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ s?: string; k?: string }>
+}): Promise<Metadata> {
+  const { s, k } = await searchParams
+  return {
+    title: SITE.title,
+    description: SITE.description,
+    alternates: { canonical: '/' },
+    robots: s || k ? { index: false, follow: true } : undefined,
+  }
 }
 
 export default async function HomePage() {

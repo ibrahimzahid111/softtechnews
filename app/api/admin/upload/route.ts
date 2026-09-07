@@ -3,6 +3,7 @@ import { isSupabaseEnabled } from '@/lib/supabase'
 import { prisma } from '@/lib/prisma'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { cookies } from 'next/headers'
+import sharp from 'sharp'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,18 +21,27 @@ export async function POST(request: NextRequest) {
     const file = formData.get('file') as File
     if (!file) return NextResponse.json({ error: 'No file' }, { status: 400 })
 
-    const ext = file.name.split('.').pop() || 'webp'
-    const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`
+    const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_').replace(/\.[^.]+$/, '')}.webp`
     const filePath = `uploads/${filename}`
 
     const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
+    // Decode and re-encode the image before storage. This catches malformed or
+    // truncated uploads and avoids serving browser-incompatible PNG data.
+    let buffer: Buffer
+    try {
+      buffer = await sharp(Buffer.from(bytes), { failOn: 'error' })
+        .rotate()
+        .webp({ quality: 88 })
+        .toBuffer()
+    } catch {
+      return NextResponse.json({ error: 'The uploaded image is damaged or unsupported. Please export it again and retry.' }, { status: 400 })
+    }
 
     const storage = getSupabaseAdmin()
     const { error: uploadError } = await storage.storage
       .from('images')
       .upload(filePath, buffer, {
-        contentType: file.type || `image/${ext}`,
+        contentType: 'image/webp',
         upsert: false,
       })
 
@@ -39,7 +49,7 @@ export async function POST(request: NextRequest) {
       const { error: retryError } = await storage.storage
         .from('images')
         .upload(filePath, buffer, {
-          contentType: file.type || `image/${ext}`,
+          contentType: 'image/webp',
           upsert: true,
         })
       if (retryError) {

@@ -89,7 +89,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             ) : (
               <>
                 <div className="grid gap-5 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  {posts.map((post) => (
+                  {posts.map((post, index) => (
                     <article key={post.id} className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                       {post.featured_image ? (
                         <div className="relative w-full overflow-hidden bg-slate-100 sm:h-[180px] h-[150px]">
@@ -97,6 +97,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                             src={post.featured_image}
                             alt=""
                             fill
+                            priority={index === 0}
                             unoptimized={post.featured_image.startsWith('http')}
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -97,6 +97,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                             src={post.featured_image}
                             alt=""
                             fill
+                            unoptimized={post.featured_image.startsWith('http')}
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           />
@@ -171,6 +172,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                           src={post.featured_image}
                           alt=""
                           fill
+                          unoptimized={post.featured_image.startsWith('http')}
                           className="object-cover transition-transform duration-300 group-hover:scale-110"
                           sizes="56px"
                         />

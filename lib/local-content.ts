@@ -283,7 +283,7 @@ export const LOCAL_POSTS: Post[] = [
         <li>Creating knowledge bases and documentation</li>
         <li>Collaborating with teams on shared workspaces</li>
       </ul>
-      <p>Think of Notion as a digital notebook that is far more powerful and flexible than any traditional note-taking app. It adapts to your workflow instead of forcing you to adapt to its structure.</p>
+      <p>Think of Notion as a digital notebook that is far more powerful and flexible than any traditional note-taking app. It adapts to your workflow instead of forcing you to adapt to its structure. If you are comparing your options, read our <a href="/blog/notion-vs-evernote-comparison">Notion vs Evernote comparison</a> for a closer look at the differences.</p>
 
       <h2>Understanding the Three Core Concepts</h2>
       <p>Before you start building your setup, you need to understand three fundamental concepts that form the foundation of every <strong>Notion beginner guide</strong>. Once these click, everything else falls into place naturally.</p>
@@ -309,7 +309,7 @@ export const LOCAL_POSTS: Post[] = [
       </ul>
       <p>That is genuinely enough to start. Do not try to build an elaborate system on day one. Keep it simple and add pages as you discover what you actually need.</p>
       <p><strong>Step 3: Use Templates</strong></p>
-      <p>Notion offers thousands of pre-built templates for almost every use case. Instead of building from scratch, browse the template gallery and use existing ones as starting points. You can always customize them later to match your preferences.</p>
+      <p>Notion offers thousands of pre-built templates for almost every use case. Instead of building from scratch, browse the <a href="https://www.notion.so/templates">official Notion template gallery</a> and use existing ones as starting points. You can always customize them later to match your preferences.</p>
       <p><strong>Step 4: Learn the Keyboard Shortcuts</strong></p>
       <p>Type a forward slash (<strong>/</strong>) anywhere on a page to see a list of all available block types. This is the fastest way to add content in Notion. Some essential shortcuts include:</p>
       <ul>
@@ -337,7 +337,7 @@ export const LOCAL_POSTS: Post[] = [
         <li><strong>Use the slash command:</strong> Type <strong>/</strong> followed by the block type you want. This is the fastest way to add content without reaching for the mouse.</li>
         <li><strong>Drag and drop blocks:</strong> Hover over any block and grab the six-dot handle to move it around. Reorganizing content in Notion takes seconds.</li>
         <li><strong>Start small and grow:</strong> You do not need to understand every feature on day one. Learn the basics, then explore databases and advanced features as your needs evolve.</li>
-        <li><strong>Try the mobile app:</strong> The Notion mobile app is surprisingly capable. You can capture ideas, check off tasks, and review notes from anywhere.</li>
+        <li><strong>Try the mobile app:</strong> The Notion mobile app is surprisingly capable. You can capture ideas, check off tasks, and review notes from anywhere. For more alternatives, see our guide to the <a href="/blog/free-note-taking-apps-for-android">best free note-taking apps for Android</a>.</li>
         <li><strong>Use it daily:</strong> Even five to ten minutes of daily use helps you build familiarity. The more you use Notion, the more natural it becomes.</li>
         <li><strong>Link pages together:</strong> Use the <strong>@</strong> mention feature to link pages, creating connections between related content across your workspace.</li>
       </ul>
@@ -354,7 +354,7 @@ export const LOCAL_POSTS: Post[] = [
 
       <h2>Notion vs Other Note-Taking Apps</h2>
       <p>If you are wondering how Notion compares to apps like Evernote, Google Keep, or Apple Notes, here is the key difference. Traditional note-taking apps are designed for quick capture and simple organization. Notion is designed for building comprehensive systems that combine notes, tasks, databases, and project management in one place.</p>
-      <p>For simple note-taking, apps like Google Keep or Apple Notes might actually be faster. But if you want a single tool that can handle notes, tasks, project planning, and knowledge management, Notion is the stronger choice. This <strong>Notion beginner guide</strong> recommends starting with Notion if you want an all-in-one solution rather than juggling multiple apps.</p>
+      <p>For simple note-taking, apps like Google Keep or Apple Notes might actually be faster. But if you want a single tool that can handle notes, tasks, project planning, and knowledge management, Notion is the stronger choice. This <strong>Notion beginner guide</strong> recommends starting with Notion if you want an all-in-one solution rather than juggling multiple apps. You can review current plan details on Notion's <a href="https://www.notion.so/pricing">official pricing page</a> before choosing a plan.</p>
 
       <h2>Is Notion Worth Using in 2026?</h2>
       <p>Yes, absolutely. Notion continues to improve and remains one of the most flexible productivity tools available. It will not magically fix your productivity, but if you use it consistently, it can genuinely help you stay organized, reduce mental clutter, and manage your tasks and projects more effectively.</p>
@@ -365,7 +365,7 @@ export const LOCAL_POSTS: Post[] = [
 
       <h2>Frequently Asked Questions</h2>
       <h3>Is Notion free to use?</h3>
-      <p>Yes. Notion offers a generous free plan that includes unlimited pages, blocks, and guests for individual use. The free plan covers everything most individuals need. Paid plans add features like team collaboration, advanced permissions, and increased file upload limits.</p>
+      <p>Yes. Notion offers a generous free plan that includes unlimited pages, blocks, and guests for individual use. The free plan covers everything most individuals need. Paid plans add features like team collaboration, advanced permissions, and increased file upload limits. Check Notion's <a href="https://www.notion.so/help/category/getting-started">Getting Started help center</a> for the latest plan and feature guidance.</p>
       <h3>Can Notion replace Google Docs and Trello?</h3>
       <p>For many users, yes. Notion combines document editing, project management, and database functionality in a single tool. While specialized tools may have more advanced features in specific areas, Notion handles most tasks well enough to replace multiple apps for individuals and small teams.</p>
       <h3>How long does it take to learn Notion?</h3>

@@ -48,7 +48,7 @@ export default function LoginForm() {
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-5 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl sm:p-9">
         <div className="flex items-center gap-3">
-           <Image src="/logo.png" alt="Soft TechNews" width={150} height={40} className="h-9 w-auto object-contain" />
+           <Image src="/logo.png" alt="Soft TechNews" width={150} height={40} loading="eager" className="h-9 w-auto object-contain" />
         </div>
         <h1 className="mt-8 text-2xl font-black text-slate-950">Sign in</h1>
         <form onSubmit={login} className="mt-7 space-y-5">

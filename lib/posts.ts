@@ -56,6 +56,16 @@ const memCache = new Map<string, { data: unknown; ts: number }>()
 // Post edits must be visible immediately from the admin editor. A process
 // cache here can otherwise keep serving the previous article after save.
 const CACHE_TTL = 0
+const LATEST_POSTS_TIMEOUT_MS = 5000
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<T>((_, reject) => {
+      setTimeout(() => reject(new Error(`Database query timed out after ${timeoutMs}ms`)), timeoutMs)
+    }),
+  ])
+}
 
 function localPublishedPosts() {
   const now = Date.now()
@@ -169,7 +179,10 @@ export function getPaginatedPosts(page: number, categorySlug?: string) {
 export const getLatestPosts = cache((limit = POSTS_PER_PAGE): Promise<PostListItem[]> => {
   if (!isDatabaseEnabled) return Promise.resolve(localPublishedPosts().slice(0, limit))
   return withCache(`latest:${limit}`, async () => {
-    const rows = await prisma.post.findMany({ where: { published: true, published_at: { lte: new Date() } }, select: listSelect, orderBy: { published_at: 'desc' }, take: limit })
+    const rows = await withTimeout(
+      prisma.post.findMany({ where: { published: true, published_at: { lte: new Date() } }, select: listSelect, orderBy: { published_at: 'desc' }, take: limit }),
+      LATEST_POSTS_TIMEOUT_MS,
+    )
     if (rows.length === 0) return localPublishedPosts().slice(0, limit)
     return rows.map((post) => {
       const serialized = serializePost(post) as PostListItem

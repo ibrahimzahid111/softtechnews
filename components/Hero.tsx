@@ -41,6 +41,7 @@ export default function Hero({ post, readingMinutes }: HeroProps) {
               fill
               priority
               fetchPriority="high"
+              unoptimized={post.featured_image.startsWith('http')}
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />

@@ -26,7 +26,7 @@ export default function Footer() {
   const headingClass = 'mb-5 text-sm font-bold text-white'
 
   return (
-    <footer className="mt-24 bg-[#07101f] text-gray-300">
+    <footer className="mt-8 bg-[#07101f] text-gray-300">
       <div className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-12">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:pr-8">

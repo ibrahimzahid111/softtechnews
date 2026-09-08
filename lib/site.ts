@@ -2,8 +2,7 @@
  * Single source of truth for site-wide constants.
  */
 
-// Use the canonical host so generated URLs do not require a host redirect.
-export const SITE_URL = 'https://www.softtechnews.com'
+export const SITE_URL = 'https://softtechnews.com'
 
 export const SITE = {
   name: 'Softtechnews',

@@ -15,11 +15,11 @@ import {
 } from '@/lib/posts'
 import { SITE, SITE_URL, absoluteUrl } from '@/lib/site'
 
-// Articles are edited from the admin panel; always render the current record
-// instead of serving an older ISR snapshot after an edit.
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
-// Slugs published after the last build should still render, not 404.
+// Keep article pages cached between edits. The admin API calls revalidatePath
+// after publishing or updating a post, so edits still become visible without
+// forcing every reader to wait for a database query.
+export const revalidate = 3600
+// Slugs published after the last build should still render on demand.
 export const dynamicParams = true
 
 export async function generateStaticParams() {

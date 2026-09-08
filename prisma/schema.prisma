@@ -30,6 +30,7 @@ model Post {
   @@schema("public")
   @@index([category])
   @@index([published, published_at])
+  @@index([category, published, published_at])
 }
 
 model Category {

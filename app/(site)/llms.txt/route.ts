@@ -19,8 +19,8 @@ Softtechnews publishes technology and AI tutorials, tool reviews, and step-by-st
 - [Software](${SITE_URL}/category/software): Software tutorials, reviews, and recommendations.
 - [Apps](${SITE_URL}/category/apps): Mobile, desktop, and web application guides.
 - [Comparisons](${SITE_URL}/category/comparisons): Technology and software comparisons.
-- [About Softtechnews](${SITE_URL}/about): Information about the publication.
-- [Contact](${SITE_URL}/contact): Contact the editorial team.
+- [About Softtechnews](${SITE_URL}/about-us): Information about the publication.
+- [Contact](${SITE_URL}/contact-us): Contact the editorial team.
 
 ## Contact
 

@@ -3,8 +3,8 @@ import Image from 'next/image'
 import { SITE } from '@/lib/site'
 
 const COMPANY_LINKS = [
-  { href: '/about', label: 'About Us' },
-  { href: '/contact', label: 'Contact Us' },
+  { href: '/about-us', label: 'About Us' },
+  { href: '/contact-us', label: 'Contact Us' },
 ]
 
 const SUPPORT_LINKS = [

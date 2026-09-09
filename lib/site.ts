@@ -21,7 +21,7 @@ export const NAV_LINKS = [
   { href: '/category/software', label: 'Software' },
   { href: '/category/apps', label: 'Apps' },
   { href: '/category/comparisons', label: 'Comparisons' },
-  { href: '/about', label: 'About' },
+  { href: '/about-us', label: 'About Us' },
 ] as const
 
 export function absoluteUrl(path = ''): string {

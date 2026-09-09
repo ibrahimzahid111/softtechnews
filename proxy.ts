@@ -4,7 +4,8 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   const legacyRedirects: Record<string, string> = {
-    '/about-us/': '/about',
+    '/about': '/about-us',
+    '/contact': '/contact-us',
     '/category/beginner-friendly-software-comparisons/': '/category/comparisons',
     '/category/best-apps-software-for-low-spec-or-old-laptops/': '/category/software',
     '/10-hidden-windows-11-settings-that-make-laptop-faster/': '/blog/10-hidden-windows-11-settings-that-make-laptop-faster',
@@ -28,7 +29,8 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     '/admin/:path*',
-    '/about-us/',
+    '/about',
+    '/contact',
     '/category/beginner-friendly-software-comparisons/',
     '/category/best-apps-software-for-low-spec-or-old-laptops/',
     '/10-hidden-windows-11-settings-that-make-laptop-faster/',

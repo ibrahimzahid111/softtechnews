@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
               <a className="font-semibold text-brand-600 hover:text-brand-700" href={`mailto:${SITE.email}`}>
                 {SITE.email}
               </a>{' '}
-              or use our <Link className="font-semibold text-brand-600 hover:text-brand-700" href="/contact">contact page</Link>.
+              or use our <Link className="font-semibold text-brand-600 hover:text-brand-700" href="/contact-us">contact page</Link>.
             </p>
           </section>
         </div>

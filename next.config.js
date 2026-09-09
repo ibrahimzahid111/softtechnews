@@ -7,13 +7,23 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/about-us',
-        destination: '/about',
+        source: '/about',
+        destination: '/about-us',
         permanent: true,
       },
       {
-        source: '/about-us/',
-        destination: '/about',
+        source: '/about/',
+        destination: '/about-us',
+        permanent: true,
+      },
+      {
+        source: '/contact',
+        destination: '/contact-us',
+        permanent: true,
+      },
+      {
+        source: '/contact/',
+        destination: '/contact-us',
         permanent: true,
       },
       {

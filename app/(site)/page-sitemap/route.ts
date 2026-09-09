@@ -5,8 +5,8 @@ export async function GET() {
   return sitemapResponse(urlSet([
     { path: '/', lastmod: today, priority: '1.0' },
     { path: '/blog', lastmod: today, priority: '0.9' },
-    { path: '/about', lastmod: today },
-    { path: '/contact', lastmod: today },
+    { path: '/about-us', lastmod: today },
+    { path: '/contact-us', lastmod: today },
     { path: '/privacy-policy', lastmod: today },
     { path: '/disclaimer', lastmod: today },
   ]))

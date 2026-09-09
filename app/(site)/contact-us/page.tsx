@@ -5,7 +5,7 @@ import { SITE } from '@/lib/site'
 export const metadata: Metadata = {
   title: 'Contact Us',
   description: 'Contact the Softtechnews team with questions, feedback, tips, or partnership enquiries.',
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: '/contact-us' },
 }
 
 export default function ContactPage() {

@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   },
   other: {
     'google-site-verification': '1Cue9WVhTJ0CQv-nQDK5337vMr18Y24GI3B6D6mTSB0',
+    monetag: '7acf7d726f547991781b3d58bd5838aa',
   },
   icons: {
     icon: '/favicon-icon.png',

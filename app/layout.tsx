@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { SITE, SITE_URL } from '@/lib/site'
-import MonetagScript from '@/components/MonetagScript'
+// Monetag ad integration kept for later re-enabling; currently hidden.
+// import MonetagScript from '@/components/MonetagScript'
 import SettingsScripts from '@/components/SettingsScripts'
 import './globals.css'
 
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   },
   other: {
     'google-site-verification': '1Cue9WVhTJ0CQv-nQDK5337vMr18Y24GI3B6D6mTSB0',
-    monetag: '7acf7d726f547991781b3d58bd5838aa',
+    // monetag: '7acf7d726f547991781b3d58bd5838aa',
   },
   icons: {
     icon: '/favicon-icon.png',
@@ -69,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
-        <MonetagScript />
+        {/* <MonetagScript /> */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

@@ -11,14 +11,15 @@ export default function MonetagScript() {
   useEffect(() => {
     if (excludedPaths.has(pathname)) return
 
+    // Clean up legacy/unused zones so only the current tags remain.
     document
       .querySelectorAll(
-        'script[data-zone="288237"], script[data-zone="11912631"], script[src="https://quge5.com/88/tag.min.js"], script[src="https://n6wxm.com/vignette.min.js"]',
+        'script[data-zone="288237"], script[data-zone="11912576"], script[src="https://quge5.com/88/tag.min.js"], script[src="https://al5sm.com/tag.min.js"]',
       )
       .forEach((script) => script.remove())
 
     const scripts = [
-      { src: 'https://al5sm.com/tag.min.js', zone: '11912576' },
+      { src: 'https://n6wxm.com/vignette.min.js', zone: '11912631' },
       { src: 'https://nap5k.com/tag.min.js', zone: '11914786' },
     ]
     const addedScripts: HTMLScriptElement[] = []
